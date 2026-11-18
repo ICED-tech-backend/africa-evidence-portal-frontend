@@ -13,7 +13,8 @@ npm install
 npm run dev          # http://localhost:5173
 npm run typecheck    # TypeScript project check
 npm run build        # production build → dist/
-npm run build:single # one self-contained index.html → dist-single/ (used for the hosted demo)
+npm run build:single # one self-contained index.html → dist-single/ (Claude-hosted demo)
+npm run build:standalone # one self-contained index.html → dist-standalone/ (upload to any web host)
 ```
 
 The app uses hash routing (`#/library`), so the build works from any static host or straight from the file.
