@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Africa Evidence Portal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Outfit:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Figtree','Segoe UI',system-ui,sans-serif;color:#16181D;background:#E4E6EA;-webkit-font-smoothing:antialiased}
+a{color:#2152E8}a:hover{color:#1A43C4}
+*{box-sizing:border-box}
+button,input,select{font:inherit;color:inherit}
+.num{font-family:'Outfit','Figtree',sans-serif;font-variant-numeric:tabular-nums}
+.btn{height:36px;padding:0 14px;border:1px solid #E1E3E7;background:#FFFFFF;border-radius:999px;font-size:13px;font-weight:500;color:#16181D;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;transition:background .15s,border-color .15s,box-shadow .15s}
+.btn:hover{background:#F4F5F7;color:#16181D}
+.btn:disabled{opacity:.4;cursor:not-allowed;background:#FFFFFF}
+.btn-sm{height:30px;padding:0 11px;font-size:12px}
+.btn-xs{height:26px;padding:0 9px;font-size:12px;gap:5px}
+.btn-primary{background:#2152E8;border-color:#2152E8;color:#FFFFFF;box-shadow:0 6px 14px -6px rgba(33,82,232,.6)}
+.btn-primary:hover{background:#1A43C4;color:#FFFFFF}
+.btn-primary:disabled{background:#2152E8;box-shadow:none}
+.btn-dark{background:#16181D;border-color:#16181D;color:#FFFFFF}
+.btn-dark:hover{background:#2A2D34;color:#FFFFFF}
+.btn-ghost-danger{color:#B3261E}
+.btn-ghost-danger:hover{background:#FDECEA;color:#B3261E;border-color:#F6C9C4}
+.btn.ok[aria-pressed="true"]{background:#E3F6EA;border-color:#A9DDBC;color:#146C3A}
+.btn.no[aria-pressed="true"]{background:#FDECEA;border-color:#F3BDB7;color:#B3261E}
+.nav{width:100%;height:46px;text-align:left;background:transparent;border:0;border-radius:14px;padding:0 14px;color:#4B5059;cursor:pointer;display:flex;gap:12px;align-items:center;font-size:14px;font-weight:600;transition:background .15s}
+.nav:hover{background:#F2F3F5}
+.nav[aria-current="page"]{background:#2152E8;color:#FFFFFF;box-shadow:0 10px 20px -10px rgba(33,82,232,.8)}
+.seg{height:34px;border:0;background:transparent;border-radius:999px;padding:0 12px 0 4px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#4B5059;cursor:pointer}
+.seg[aria-pressed="true"]{background:#FFFFFF;color:#16181D;box-shadow:0 1px 3px rgba(22,24,29,.12)}
+.field{height:40px;border:1px solid #E1E3E7;border-radius:12px;background:#FFFFFF;padding:0 12px;font-size:14px;color:#16181D;width:100%}
+.field:disabled{background:#F4F5F7;color:#8A8F98}
+.field:focus,.btn:focus-visible,.nav:focus-visible,.pick:focus-visible,.seg:focus-visible,.row:focus-visible{outline:2px solid #2152E8;outline-offset:2px}
+.pick{width:100%;text-align:left;background:#FFFFFF;border:1px solid #ECEDF0;border-radius:16px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;color:#16181D;transition:border-color .15s,background .15s}
+.pick:hover{border-color:#C9D5FA}
+.row{width:100%;text-align:left;background:#FFFFFF;border:1px solid #ECEDF0;border-radius:18px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:8px;color:#16181D;transition:border-color .15s,box-shadow .15s}
+.row:hover{border-color:#C9D5FA;box-shadow:0 8px 20px -14px rgba(33,82,232,.45)}
+.cell{width:100%;border:0;padding:0;cursor:pointer;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;transition:background .3s}
+.gap{background-color:#F1F2F4;background-image:repeating-linear-gradient(135deg,rgba(22,24,29,.07) 0 2px,transparent 2px 7px)}
+.hl{box-shadow:0 0 0 3px #FFFFFF,0 0 0 5px #F5B301;animation:ring 1.4s ease-out 3}
+@keyframes ring{0%{box-shadow:0 0 0 3px #FFFFFF,0 0 0 5px #F5B301,0 0 0 5px rgba(245,179,1,.5)}100%{box-shadow:0 0 0 3px #FFFFFF,0 0 0 5px #F5B301,0 0 0 16px rgba(245,179,1,0)}}
+.cell:hover{box-shadow:inset 0 0 0 2px rgba(22,24,29,.28)}
+.cell:focus-visible{outline:2px solid #2152E8;outline-offset:2px}
+.csel,.csel:hover{box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #16181D}
+.tog{height:32px;border:0;background:transparent;border-radius:999px;padding:0 13px;font-size:12px;font-weight:600;color:#4B5059;cursor:pointer;white-space:nowrap}
+.tog[aria-pressed="true"]{background:#FFFFFF;color:#16181D;box-shadow:0 1px 3px rgba(22,24,29,.14)}
+.tog:focus-visible{outline:2px solid #2152E8;outline-offset:1px}
+.scroll{overflow:auto;min-height:0}
+.scroll::-webkit-scrollbar{width:6px}.scroll::-webkit-scrollbar-thumb{background:#D5D8DD;border-radius:3px}
+.drop{transition:background .15s,border-color .15s}
+.drop:hover{background:#F4F7FF;border-color:#2152E8}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; display: flex; gap: 14px; padding: 14px; background: #E4E6EA; overflow: hidden">
+
+<!-- Sidebar -->
+<nav aria-label="Main" style="width: 236px; flex-shrink: 0; background: #FFFFFF; border-radius: 26px; display: flex; flex-direction: column; padding: 22px 14px; gap: 30px">
+<div style="display: flex; align-items: center; gap: 11px; padding: 0 6px">
+<span style="width: 40px; height: 40px; border-radius: 13px; background: #2152E8; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; padding: 10px; flex-shrink: 0" aria-hidden="true">
+<span style="background: #FFFFFF; border-radius: 2px"></span><span style="background: rgba(255,255,255,0.45); border-radius: 2px"></span><span style="background: rgba(255,255,255,0.45); border-radius: 2px"></span><span style="background: #FFFFFF; border-radius: 2px"></span>
+</span>
+<span style="display: flex; flex-direction: column; line-height: 1.15">
+<span style="font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 600">Africa Evidence</span>
+<span style="font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 400; color: #6B7079">Portal</span>
+</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 11px; font-weight: 600; color: #8A8F98; letter-spacing: 0.08em; text-transform: uppercase; padding: 0 14px 8px">Workflow</div>
+<button class="nav" onClick="{{goIngest}}" aria-current="{{curIngest}}">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l2.5-7.5A2 2 0 0 1 8.4 4h7.2a2 2 0 0 1 1.9 1.5L20 13"></path><path d="M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5h-5l-1.5 2h-3L9 13z"></path></svg>
+Ingest</button>
+<button class="nav" onClick="{{goValidate}}" aria-current="{{curValidate}}">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2.5 2.5L16 9"></path><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"></path></svg>
+<span style="flex-grow: 1">Validate</span>
+<sc-if value="{{hasQueue}}" hint-placeholder-val="{{ true }}"><span class="num" style="min-width: 24px; height: 22px; padding: 0 7px; border-radius: 11px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; {{badgeStyle}}">{{queueCount}}</span></sc-if>
+</button>
+<button class="nav" onClick="{{goSearch}}" aria-current="{{curSearch}}">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+Search</button>
+<button class="nav" onClick="{{goMap}}" aria-current="{{curMap}}">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"></rect><path d="M13.5 13.5l6.5 6.5M20 13.5l-6.5 6.5"></path></svg>
+Evidence Map</button>
+</div>
+</nav>
+
+<!-- Main -->
+<main style="flex-grow: 1; display: flex; flex-direction: column; gap: 14px; min-width: 0; position: relative">
+<header style="height: 78px; flex-shrink: 0; background: #FFFFFF; border-radius: 26px; display: flex; align-items: center; gap: 16px; padding: 0 16px 0 26px">
+<h1 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 26px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap">{{screenTitle}}</h1>
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 12px; color: #6B7079; white-space: nowrap">From validated studies · updated {{mUpdated}}</span>
+<div style="margin-left: auto; display: flex; gap: 8px; flex-shrink: 0">
+<div role="group" aria-label="Map axes" style="display: flex; background: #F2F3F5; border-radius: 999px; padding: 3px">
+<button class="tog" onClick="{{setAxisIO}}" aria-pressed="{{axisIOOn}}">Intervention × outcome</button>
+<button class="tog" onClick="{{setAxisCS}}" aria-pressed="{{axisCSOn}}">Country × sector</button>
+</div>
+<div role="group" aria-label="Cell display" style="display: flex; background: #F2F3F5; border-radius: 999px; padding: 3px">
+<button class="tog" onClick="{{setModeCount}}" aria-pressed="{{modeCountOn}}">Number of studies</button>
+<button class="tog" onClick="{{setModeBubble}}" aria-pressed="{{modeBubbleOn}}">Study design</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{isValidate}}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="Reviewing as" style="margin-left: auto; display: flex; align-items: center; gap: 4px; background: #F2F3F5; border-radius: 999px; padding: 4px">
+<button class="seg" onClick="{{setRevA}}" aria-pressed="{{revAOn}}"><span style="width: 26px; height: 26px; border-radius: 13px; background: #DCE6FF; color: #1D47C8; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">A</span>Reviewer A</button>
+<button class="seg" onClick="{{setRevB}}" aria-pressed="{{revBOn}}"><span style="width: 26px; height: 26px; border-radius: 13px; background: #DDF3E5; color: #146C3A; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">B</span>Reviewer B</button>
+</div>
+</sc-if>
+<sc-if value="{{isSearch}}" hint-placeholder-val="{{ false }}">
+<a class="btn btn-dark" href="{{csvHref}}" download="{{csvName}}" style="margin-left: auto; height: 42px; padding: 0 18px">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10.5l5 5 5-5"></path><path d="M5 20h14"></path></svg>
+Export CSV</a>
+</sc-if>
+</header>
+
+<!-- ============ INGEST ============ -->
+<sc-if value="{{isIngest}}" hint-placeholder-val="{{ true }}">
+<section style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="background-color: #2152E8; background-image: linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px); background-size: 56px 56px; border-radius: 26px; padding: 24px 26px; color: #FFFFFF; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'Outfit', sans-serif; font-size: 28px; font-weight: 500; letter-spacing: -0.01em">Evidence intake</div>
+<div style="font-size: 14px; color: rgba(255,255,255,0.78)">Every study moves through the same pipeline before it reaches Search and the Evidence Map.</div>
+</div>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.14); border-radius: 999px; padding: 7px 14px; font-size: 13px"><span class="num" style="font-size: 15px; font-weight: 600">{{rejectedCount}}</span> rejected</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{stages}}" as="st" hint-placeholder-count="4">
+<div style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.16); border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; {{st.style}}">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600"><span style="width: 22px; height: 22px; border-radius: 11px; {{st.stepStyle}}; display: inline-flex; align-items: center; justify-content: center; font-size: 11px">{{st.step}}</span>{{st.label}}</div>
+<div style="display: flex; align-items: baseline; gap: 10px">
+<span class="num" style="font-size: 34px; font-weight: 500; line-height: 1">{{st.n}}</span>
+<span style="font-size: 12px; color: rgba(255,255,255,0.75); line-height: 1.3">{{st.cap}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="flex-grow: 1; min-height: 0; display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 14px; min-height: 0">
+<div style="background: #FFFFFF; border-radius: 26px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 30px; height: 30px; border-radius: 10px; background: #16181D; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; letter-spacing: 0.02em">OA</span>
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 500">Import from OpenAlex</h2>
+</div>
+<label for="aep-q" style="font-size: 13px; color: #4B5059">Search string</label>
+<div style="display: flex; gap: 8px">
+<input id="aep-q" class="field" type="text" value="{{query}}" onChange="{{onQuery}}" placeholder="&quot;school feeding&quot; AND Africa" style="border-radius: 999px; padding: 0 16px">
+<button class="btn btn-primary" onClick="{{doImport}}" disabled="{{importing}}" style="height: 40px; padding: 0 20px">Import</button>
+</div>
+<sc-if value="{{hasImportMsg}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #4B5059">{{importMsg}}</div></sc-if>
+</div>
+<div style="background: #FFFFFF; border-radius: 26px; padding: 20px; display: flex; flex-direction: column; gap: 14px; flex-grow: 1">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 500">Upload documents</h2>
+<span style="font-size: 12px; color: #6B7079">PDF, DOCX</span>
+</div>
+<label class="drop" for="aep-file" onDragOver="{{onDragOver}}" onDragLeave="{{onDragLeave}}" onDrop="{{onDrop}}" style="flex-grow: 1; border: 1.5px dashed #C9CDD4; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer; text-align: center; {{dropStyle}}">
+<span style="width: 48px; height: 48px; border-radius: 24px; background: #EAF0FF; color: #2152E8; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5"></path><path d="M7.5 9.5L12 5l4.5 4.5"></path><path d="M5 19h14"></path></svg></span>
+<span style="font-size: 15px; font-weight: 600">Drop files here</span>
+<span style="font-size: 13px; color: #6B7079">or <span style="color: #2152E8; font-weight: 600">browse your computer</span></span>
+</label>
+<input id="aep-file" type="file" multiple accept=".pdf,.docx" onChange="{{onFiles}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none">
+<sc-if value="{{hasUploadMsg}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #4B5059">{{uploadMsg}}</div></sc-if>
+</div>
+</div>
+<div style="background: #FFFFFF; border-radius: 26px; display: flex; flex-direction: column; min-height: 0; padding: 20px 20px 8px">
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 0 4px 14px">
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 500">Current batch</h2>
+<span class="num" style="font-size: 14px; color: #6B7079">{{batchCount}}</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 96px 104px 100px 136px; gap: 14px; padding: 0 14px 10px; font-size: 12px; font-weight: 600; color: #8A8F98">
+<span>Title</span><span>Source</span><span>Retrieved</span><span>Added by</span><span>Status</span>
+</div>
+<div class="scroll" style="flex-grow: 1; display: flex; flex-direction: column; gap: 6px; padding-bottom: 12px">
+<sc-for list="{{batchRows}}" as="r" hint-placeholder-count="10">
+<div style="border-radius: 16px; padding: 10px 14px; display: flex; flex-direction: column; gap: 10px; {{r.rowStyle}}">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 96px 104px 100px 136px; gap: 14px; align-items: center; font-size: 13px">
+<span style="display: flex; align-items: center; gap: 12px; min-width: 0">
+<span style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; letter-spacing: 0.02em; {{r.srcStyle}}">{{r.srcBadge}}</span>
+<span style="line-height: 1.35; font-weight: 500">{{r.title}}</span>
+</span>
+<span style="color: #4B5059">{{r.source}}</span>
+<span style="color: #4B5059">{{r.retrieved}}</span>
+<span style="color: #4B5059">{{r.addedBy}}</span>
+<span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 5px 11px; white-space: nowrap; {{r.chip}}"><span style="width: 6px; height: 6px; border-radius: 3px; {{r.dot}}"></span>{{r.status}}</span></span>
+</div>
+<sc-if value="{{r.dupOpen}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border-radius: 12px; padding: 10px 12px; margin-left: 46px">
+<span style="font-size: 12px; font-weight: 700; color: #7A5600; background: #FFF4D1; border-radius: 999px; padding: 4px 10px; white-space: nowrap">Possible duplicate</span>
+<span style="font-size: 12px; color: #4B5059; line-height: 1.35; flex-grow: 1">{{r.dupNote}}</span>
+<button class="btn btn-sm" onClick="{{r.confirmDup}}">Confirm duplicate</button>
+<button class="btn btn-sm btn-dark" onClick="{{r.keepBoth}}">Keep both</button>
+</div>
+</sc-if>
+<sc-if value="{{r.dupDone}}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 12px; color: #6B7079; margin-left: 46px">{{r.dupDoneNote}}</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<!-- ============ VALIDATE ============ -->
+<sc-if value="{{isValidate}}" hint-placeholder-val="{{ false }}">
+<section style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="flex-grow: 1; min-height: 0; display: grid; grid-template-columns: 240px 272px minmax(0, 1fr); gap: 14px">
+<div style="background: #FFFFFF; border-radius: 26px; display: flex; flex-direction: column; min-height: 0; padding: 20px 14px 14px">
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 0 6px 14px">
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 500">Review queue</h2>
+<span class="num" style="font-size: 14px; color: #6B7079">{{queueCount}}</span>
+</div>
+<div class="scroll" style="flex-grow: 1; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{queue}}" as="q" hint-placeholder-count="8">
+<button class="pick" onClick="{{q.select}}" aria-current="{{q.current}}" style="{{q.style}}">
+<span style="font-size: 13px; line-height: 1.35; font-weight: 600">{{q.title}}</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #6B7079"><span>{{q.country}}</span><span>·</span><span>{{q.year}}</span>
+<span style="margin-left: auto; display: inline-flex; gap: 3px" aria-label="{{q.approvals}}"><span style="width: 16px; height: 5px; border-radius: 3px; {{q.seg1}}"></span><span style="width: 16px; height: 5px; border-radius: 3px; {{q.seg2}}"></span></span></span>
+</button>
+</sc-for>
+<sc-if value="{{queueEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding: 24px 8px; font-size: 13px; color: #6B7079">Nothing waiting for review.</div></sc-if>
+</div>
+</div>
+<div style="background: #FFFFFF; border-radius: 26px; display: flex; flex-direction: column; min-height: 0; padding: 14px">
+<div style="padding: 4px 8px 12px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #6B7079">
+<span style="width: 30px; height: 30px; border-radius: 10px; background: #FDECEA; color: #B3261E; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700">PDF</span>
+<span style="color: #16181D; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0">{{docFile}}</span>
+</div>
+<div class="scroll" style="flex-grow: 1; background: #F2F3F5; border-radius: 18px; padding: 12px">
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ true }}">
+<article style="background: #FFFFFF; border-radius: 6px; box-shadow: 0 1px 2px rgba(22,24,29,.06), 0 8px 24px -12px rgba(22,24,29,.18); padding: 24px 22px; display: flex; flex-direction: column; gap: 12px; font-family: Georgia, 'Times New Roman', serif; min-height: 100%">
+<div style="font-size: 17px; line-height: 1.3; color: #16181D">{{doc.title}}</div>
+<div style="font-size: 14px; color: #4B5059; font-style: italic">{{doc.authors}}</div>
+<div style="height: 1px; background: #E6E7EA"></div>
+<sc-for list="{{doc.paras}}" as="p" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 12px; font-weight: 700; font-family: 'Figtree', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5059">{{p.h}}</div>
+<div style="font-size: 13px; line-height: 1.6; color: #2A2D34">{{p.t}}</div>
+</div>
+</sc-for>
+</article>
+</sc-if>
+</div>
+</div>
+<div style="background: #FFFFFF; border-radius: 26px; display: flex; flex-direction: column; min-height: 0; padding: 16px 14px 12px">
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 0 6px 10px">
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 500">Extracted fields</h2><span style="font-size: 12px; color: #6B7079">Approve, edit or reject each AI suggestion</span>
+<span style="margin-left: auto; font-size: 12px; color: #6B7079">{{fieldsDone}} of {{fieldsTotal}} reviewed</span>
+</div>
+<div class="scroll" style="flex-grow: 1; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{fieldSections}}" as="sec" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; align-items: center; gap: 8px; padding: 0 6px 2px"><span style="font-size: 12px; font-weight: 700; color: #16181D; letter-spacing: 0.04em; text-transform: uppercase">{{sec.title}}</span><span class="num" style="margin-left: auto; font-size: 12px; color: #6B7079">{{sec.done}}</span></div>
+<sc-for list="{{sec.fields}}" as="f" hint-placeholder-count="6">
+<div style="border: 1px solid #ECEDF0; border-radius: 12px; padding: 4px 5px 4px 12px; display: flex; flex-direction: column; gap: 8px; {{f.cardStyle}}">
+<sc-if value="{{f.notEditing}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: 112px minmax(0, 1fr) 44px auto; gap: 10px; align-items: center; min-height: 32px">
+<span style="display: flex; flex-direction: column; gap: 2px; align-items: flex-start">
+<span style="font-size: 12px; font-weight: 700; color: #4B5059; white-space: nowrap">{{f.label}}</span>
+<span style="font-size: 10px; font-weight: 600; border-radius: 999px; padding: 1px 6px; white-space: nowrap; {{f.tagStyle}}">{{f.tag}}</span>
+</span>
+<span title="{{f.value}}" style="font-size: 13px; line-height: 1.35; font-weight: 500; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; {{f.valueStyle}}">{{f.value}}</span>
+<span title="Extraction confidence: {{f.conf}}" style="display: flex; flex-direction: column; gap: 3px; align-items: flex-start">
+<span style="display: flex; gap: 2px" aria-hidden="true"><span style="width: 11px; height: 4px; border-radius: 2px; {{f.b1}}"></span><span style="width: 11px; height: 4px; border-radius: 2px; {{f.b2}}"></span><span style="width: 11px; height: 4px; border-radius: 2px; {{f.b3}}"></span></span>
+<span class="num" style="font-size: 11px; color: #4B5059">{{f.confPct}}</span>
+</span>
+<span style="display: flex; gap: 4px">
+<button class="btn btn-xs ok" onClick="{{f.approve}}" aria-pressed="{{f.isApproved}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Approve</button>
+<button class="btn btn-xs" onClick="{{f.edit}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg>Edit</button>
+<button class="btn btn-xs no" onClick="{{f.reject}}" aria-pressed="{{f.isRejected}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg>Reject</button>
+</span>
+</div>
+</sc-if>
+<sc-if value="{{f.isEditing}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 8px; padding-top: 4px"><span style="font-size: 12px; font-weight: 700; color: #4B5059">Edit {{f.label}}</span><span style="margin-left: auto; font-size: 11px; color: #6B7079">AI suggested: {{f.value}}</span></div>
+<sc-if value="{{f.editText}}" hint-placeholder-val="{{ false }}">
+<input class="field" type="text" aria-label="{{f.label}}" value="{{f.dValue}}" onChange="{{f.onValue}}">
+</sc-if>
+<sc-if value="{{f.editPubType}}" hint-placeholder-val="{{ false }}">
+<select class="field" aria-label="Publication type" value="{{f.dValue}}" onChange="{{f.onValue}}">
+<option value="Journal article">Journal article</option>
+<option value="Working paper">Working paper</option>
+<option value="Report">Report</option>
+<option value="Policy brief">Policy brief</option>
+<option value="Thesis">Thesis</option>
+<option value="Conference paper">Conference paper</option>
+</select>
+</sc-if>
+<sc-if value="{{f.editLanguage}}" hint-placeholder-val="{{ false }}">
+<select class="field" aria-label="Language" value="{{f.dValue}}" onChange="{{f.onValue}}">
+<option value="English">English</option>
+<option value="French">French</option>
+<option value="Portuguese">Portuguese</option>
+<option value="Swahili">Swahili</option>
+<option value="Amharic">Amharic</option>
+</select>
+</sc-if>
+<sc-if value="{{f.editIntervention}}" hint-placeholder-val="{{ false }}">
+<select class="field" aria-label="Intervention" value="{{f.dValue}}" onChange="{{f.onValue}}">
+<option value="Cash transfers">Cash transfers</option>
+<option value="School feeding">School feeding</option>
+<option value="Community health workers">Community health workers</option>
+<option value="Microfinance &amp; savings groups">Microfinance &amp; savings groups</option>
+<option value="Agricultural extension">Agricultural extension</option>
+<option value="Teacher training">Teacher training</option>
+<option value="WASH infrastructure">WASH infrastructure</option>
+<option value="Mobile health (mHealth)">Mobile health (mHealth)</option>
+</select>
+</sc-if>
+<sc-if value="{{f.editPopulation}}" hint-placeholder-val="{{ false }}">
+<select class="field" aria-label="Population" value="{{f.dValue}}" onChange="{{f.onValue}}">
+<option value="Children under 5">Children under 5</option>
+<option value="School-age children">School-age children</option>
+<option value="Adolescent girls">Adolescent girls</option>
+<option value="Women">Women</option>
+<option value="Smallholder farmers">Smallholder farmers</option>
+<option value="Low-income households">Low-income households</option>
+<option value="Youth">Youth</option>
+</select>
+</sc-if>
+<sc-if value="{{f.editCountry}}" hint-placeholder-val="{{ false }}">
+<select class="field" aria-label="Geography" value="{{f.dValue}}" onChange="{{f.onValue}}">
+<option value="Ghana">Ghana</option>
+<option value="Kenya">Kenya</option>
+<option value="Uganda">Uganda</option>
+<option value="Nigeria">Nigeria</option>
+<option value="Ethiopia">Ethiopia</option>
+<option value="Rwanda">Rwanda</option>
+<option value="Tanzania">Tanzania</option>
+<option value="Senegal">Senegal</option>
+</select>
+</sc-if>
+<sc-if value="{{f.editSector}}" hint-placeholder-val="{{ false }}">
+<select class="field" aria-label="Sector" value="{{f.dValue}}" onChange="{{f.onValue}}">
+<option value="Education">Education</option>
+<option value="Health">Health</option>
+<option value="Agriculture">Agriculture</option>
+<option value="Social protection">Social protection</option>
+<option value="WASH">WASH</option>
+<option value="Livelihoods &amp; finance">Livelihoods &amp; finance</option>
+</select>
+</sc-if>
+<sc-if value="{{f.editOutcome}}" hint-placeholder-val="{{ false }}">
+<select class="field" aria-label="Outcome" value="{{f.dValue}}" onChange="{{f.onValue}}">
+<option value="Learning outcomes">Learning outcomes</option>
+<option value="School enrolment &amp; attendance">School enrolment &amp; attendance</option>
+<option value="Child nutrition">Child nutrition</option>
+<option value="Maternal &amp; child health">Maternal &amp; child health</option>
+<option value="Household income">Household income</option>
+<option value="Food security">Food security</option>
+</select>
+</sc-if>
+<sc-if value="{{f.editDesign}}" hint-placeholder-val="{{ false }}">
+<select class="field" aria-label="Study design" value="{{f.dValue}}" onChange="{{f.onValue}}">
+<option value="RCT">RCT</option>
+<option value="Quasi-experimental">Quasi-experimental</option>
+<option value="Cohort">Cohort</option>
+<option value="Cross-sectional">Cross-sectional</option>
+<option value="Mixed methods">Mixed methods</option>
+<option value="Qualitative">Qualitative</option>
+</select>
+</sc-if>
+<div style="display: flex; gap: 6px; justify-content: flex-end">
+<button class="btn btn-sm" onClick="{{f.cancel}}">Cancel</button>
+<button class="btn btn-sm btn-primary" onClick="{{f.save}}">Save edit</button>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</sc-if>
+</div>
+</div>
+</div>
+<div style="flex-shrink: 0; background: #FFFFFF; border-radius: 26px; padding: 12px 12px 12px 24px; display: flex; align-items: center; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0; flex-grow: 1">
+<div style="font-size: 12px; font-weight: 600; color: #8A8F98">Approval trail</div>
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 20px; flex-wrap: nowrap">
+<sc-for list="{{trail}}" as="t" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 9px; font-size: 13px"><span style="width: 26px; height: 26px; border-radius: 13px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; {{t.av}}">{{t.initial}}</span><span style="{{t.style}}">{{t.text}}</span></div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{hasFlash}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; font-weight: 500; color: #146C3A">{{flash}}</div></sc-if>
+</div>
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ true }}">
+<div style="margin-left: auto; display: flex; align-items: center; gap: 10px">
+<span style="font-size: 12px; color: #6B7079; max-width: 240px; text-align: right; line-height: 1.4">{{approveHint}}</span>
+<button class="btn btn-ghost-danger" onClick="{{rejectStudy}}" style="height: 46px; padding: 0 20px">Reject study</button>
+<button class="btn btn-primary" onClick="{{approveStudy}}" disabled="{{approveDisabled}}" style="height: 46px; padding: 0 22px; font-size: 14px">Approve as {{revName}}</button>
+</div>
+</sc-if>
+</div>
+</section>
+</sc-if>
+
+<!-- ============ SEARCH ============ -->
+<sc-if value="{{isSearch}}" hint-placeholder-val="{{ false }}">
+<section style="flex-grow: 1; min-height: 0; display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 14px">
+<div style="background: #FFFFFF; border-radius: 26px; padding: 22px 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 500">Filters</h2>
+<button class="btn btn-sm" onClick="{{clearFilters}}">Reset</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-country" style="font-size: 12px; font-weight: 600; color: #6B7079">Country</label>
+<select id="f-country" class="field" value="{{fCountry}}" onChange="{{onFCountry}}">
+<option value="">All countries</option>
+<option value="Ghana">Ghana</option>
+<option value="Kenya">Kenya</option>
+<option value="Uganda">Uganda</option>
+<option value="Nigeria">Nigeria</option>
+<option value="Ethiopia">Ethiopia</option>
+<option value="Rwanda">Rwanda</option>
+<option value="Tanzania">Tanzania</option>
+<option value="Senegal">Senegal</option>
+</select>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-sector" style="font-size: 12px; font-weight: 600; color: #6B7079">Sector</label>
+<select id="f-sector" class="field" value="{{fSector}}" onChange="{{onFSector}}">
+<option value="">All sectors</option>
+<option value="Education">Education</option>
+<option value="Health">Health</option>
+<option value="Agriculture">Agriculture</option>
+<option value="Social protection">Social protection</option>
+<option value="WASH">WASH</option>
+<option value="Livelihoods &amp; finance">Livelihoods &amp; finance</option>
+</select>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-design" style="font-size: 12px; font-weight: 600; color: #6B7079">Study design</label>
+<select id="f-design" class="field" value="{{fDesign}}" onChange="{{onFDesign}}">
+<option value="">All designs</option>
+<option value="RCT">RCT</option>
+<option value="Quasi-experimental">Quasi-experimental</option>
+<option value="Cohort">Cohort</option>
+<option value="Cross-sectional">Cross-sectional</option>
+<option value="Mixed methods">Mixed methods</option>
+<option value="Qualitative">Qualitative</option>
+</select>
+</div>
+<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px">
+<legend style="font-size: 12px; font-weight: 600; color: #6B7079; padding: 0; margin-bottom: 6px">Year range</legend>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<select class="field" aria-label="From year" value="{{fFrom}}" onChange="{{onFFrom}}">
+<option value="2014">2014</option><option value="2015">2015</option><option value="2016">2016</option><option value="2017">2017</option><option value="2018">2018</option><option value="2019">2019</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option>
+</select>
+<select class="field" aria-label="To year" value="{{fTo}}" onChange="{{onFTo}}">
+<option value="2014">2014</option><option value="2015">2015</option><option value="2016">2016</option><option value="2017">2017</option><option value="2018">2018</option><option value="2019">2019</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option>
+</select>
+</div>
+</fieldset>
+<div style="margin-top: auto; background: #F4F5F7; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px" aria-disabled="true">
+<div style="display: flex; align-items: center; gap: 8px">
+<label for="f-transfer" style="font-size: 12px; font-weight: 600; color: #8A8F98">Transferability</label>
+<span style="margin-left: auto; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 3px 9px; background: #16181D; color: #FFFFFF">Coming in v1.1</span>
+</div>
+<select id="f-transfer" class="field" disabled="{{ true }}"><option>Any</option></select>
+</div>
+</div>
+<div style="background: #FFFFFF; border-radius: 26px; display: flex; flex-direction: column; min-height: 0; padding: 22px 16px 10px">
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 0 8px 14px">
+<span class="num" style="font-size: 30px; font-weight: 500; line-height: 1">{{resultCount}}</span>
+<span style="font-size: 14px; color: #4B5059">{{resultWord}}</span>
+<sc-if value="{{hasCellFilter}}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm" onClick="{{clearCellFilter}}" style="background: #EAF0FF; border-color: #C9D5FA; color: #1D47C8">{{cellFilterLabel}}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button></sc-if>
+<span style="margin-left: auto; font-size: 12px; color: #6B7079">Approved studies only · newest first</span>
+</div>
+<div class="scroll" style="flex-grow: 1; display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px">
+<sc-for list="{{results}}" as="s" hint-placeholder-count="6">
+<button class="row" onClick="{{s.open}}">
+<span style="display: flex; align-items: flex-start; gap: 14px; width: 100%">
+<span style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1">
+<span style="font-size: 15px; font-weight: 600; line-height: 1.35">{{s.title}}</span>
+<span style="font-size: 13px; color: #6B7079">{{s.authors}}</span>
+</span>
+<span class="num" style="font-size: 14px; color: #4B5059; background: #F2F3F5; border-radius: 999px; padding: 4px 10px">{{s.year}}</span>
+</span>
+<span style="display: flex; gap: 6px; flex-wrap: wrap">
+<span style="font-size: 12px; font-weight: 600; background: #EAF0FF; color: #1D47C8; border-radius: 999px; padding: 4px 10px">{{s.country}}</span>
+<span style="font-size: 12px; font-weight: 600; background: #EAF0FF; color: #1D47C8; border-radius: 999px; padding: 4px 10px">{{s.sector}}</span>
+<span style="font-size: 12px; font-weight: 500; background: #F2F3F5; color: #4B5059; border-radius: 999px; padding: 4px 10px">{{s.intervention}}</span>
+<span style="font-size: 12px; font-weight: 500; background: #F2F3F5; color: #4B5059; border-radius: 999px; padding: 4px 10px">{{s.outcome}}</span>
+<span style="font-size: 12px; font-weight: 500; background: #F2F3F5; color: #4B5059; border-radius: 999px; padding: 4px 10px">{{s.design}}</span>
+</span>
+</button>
+</sc-for>
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}"><div style="padding: 36px 8px; font-size: 14px; color: #6B7079">No approved studies match these filters.</div></sc-if>
+</div>
+</div>
+</section>
+<sc-if value="{{drawerOpen}}" hint-placeholder-val="{{ false }}">
+<button aria-label="Close details" onClick="{{closeDrawer}}" style="position: absolute; top: 92px; left: 0; right: 0; bottom: 0; background: rgba(22,24,29,0.16); border: 0; border-radius: 26px; cursor: default"></button>
+<aside aria-label="Study details" style="position: absolute; top: 92px; right: 0; bottom: 0; width: 500px; background: #FFFFFF; border-radius: 26px; box-shadow: 0 24px 60px -20px rgba(22,24,29,.35); display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex; align-items: flex-start; gap: 12px; padding: 24px 22px 18px 26px">
+<div style="display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 4px 10px; background: #E3F6EA; color: #146C3A"><span style="width: 6px; height: 6px; border-radius: 3px; background: #1E9E5A"></span>Approved</span>
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 21px; font-weight: 500; line-height: 1.3">{{d.title}}</h2>
+</div>
+<button class="btn" onClick="{{closeDrawer}}" aria-label="Close" style="width: 38px; padding: 0">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+</button>
+</div>
+<div class="scroll" style="flex-grow: 1; padding: 4px 26px 26px; display: flex; flex-direction: column; gap: 24px">
+<div style="background: #F4F5F7; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{d.meta}}" as="m" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; font-size: 13px"><span style="color: #6B7079">{{m.k}}</span><span style="font-weight: 500">{{m.v}}</span></div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 13px; font-weight: 700">Verified tags</h3>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{d.tags}}" as="g" hint-placeholder-count="6">
+<div style="border: 1px solid #ECEDF0; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 11px; font-weight: 600; color: #8A8F98">{{g.k}}</span><span style="font-size: 13px; font-weight: 600">{{g.v}}</span><sc-if value="{{g.hasNote}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; color: #1D47C8">{{g.note}}</span></sc-if></div>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 13px; font-weight: 700">Approval trail</h3>
+<sc-for list="{{d.trail}}" as="t" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="width: 28px; height: 28px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; {{t.av}}">{{t.initial}}</span>{{t.text}}</div>
+</sc-for>
+</div>
+</div>
+</aside>
+</sc-if>
+</sc-if>
+
+<!-- ============ EVIDENCE MAP ============ -->
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ false }}">
+<section style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #FFFFFF; border-radius: 22px; padding: 12px 16px; display: flex; align-items: flex-end; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 4px; width: 150px"><label for="m-country" style="font-size: 11px; font-weight: 600; color: #6B7079">Country</label>
+<select id="m-country" class="field" style="height: 38px; {{mfStyle.country}}" value="{{mf.country}}" onChange="{{onMf.country}}">
+<option value="">All countries</option><option value="Ghana">Ghana</option><option value="Kenya">Kenya</option><option value="Uganda">Uganda</option><option value="Nigeria">Nigeria</option><option value="Ethiopia">Ethiopia</option><option value="Rwanda">Rwanda</option><option value="Tanzania">Tanzania</option><option value="Senegal">Senegal</option>
+</select></div>
+<div style="display: flex; flex-direction: column; gap: 4px; width: 172px"><label for="m-sector" style="font-size: 11px; font-weight: 600; color: #6B7079">Sector</label>
+<select id="m-sector" class="field" style="height: 38px; {{mfStyle.sector}}" value="{{mf.sector}}" onChange="{{onMf.sector}}">
+<option value="">All sectors</option><option value="Education">Education</option><option value="Health">Health</option><option value="Agriculture">Agriculture</option><option value="Social protection">Social protection</option><option value="WASH">WASH</option><option value="Livelihoods &amp; finance">Livelihoods &amp; finance</option>
+</select></div>
+<div style="display: flex; flex-direction: column; gap: 4px; width: 184px"><label for="m-pop" style="font-size: 11px; font-weight: 600; color: #6B7079">Population</label>
+<select id="m-pop" class="field" style="height: 38px; {{mfStyle.population}}" value="{{mf.population}}" onChange="{{onMf.population}}">
+<option value="">All populations</option><option value="Children under 5">Children under 5</option><option value="School-age children">School-age children</option><option value="Adolescent girls">Adolescent girls</option><option value="Women">Women</option><option value="Smallholder farmers">Smallholder farmers</option><option value="Low-income households">Low-income households</option><option value="Youth">Youth</option>
+</select></div>
+<div style="display: flex; flex-direction: column; gap: 4px; width: 168px"><label for="m-design" style="font-size: 11px; font-weight: 600; color: #6B7079">Study design</label>
+<select id="m-design" class="field" style="height: 38px; {{mfStyle.design}}" value="{{mf.design}}" onChange="{{onMf.design}}">
+<option value="">All designs</option><option value="RCT">RCT</option><option value="Quasi-experimental">Quasi-experimental</option><option value="Cohort">Cohort</option><option value="Cross-sectional">Cross-sectional</option><option value="Mixed methods">Mixed methods</option><option value="Qualitative">Qualitative</option>
+</select></div>
+<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px"><legend style="font-size: 11px; font-weight: 600; color: #6B7079; padding: 0; margin-bottom: 4px">Year</legend>
+<div style="display: flex; gap: 6px; align-items: center">
+<select class="field" aria-label="From year" style="height: 38px; width: 88px" value="{{mf.yFrom}}" onChange="{{onMf.yFrom}}"><option value="2014">2014</option><option value="2015">2015</option><option value="2016">2016</option><option value="2017">2017</option><option value="2018">2018</option><option value="2019">2019</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select>
+<span style="color: #8A8F98">–</span>
+<select class="field" aria-label="To year" style="height: 38px; width: 88px" value="{{mf.yTo}}" onChange="{{onMf.yTo}}"><option value="2014">2014</option><option value="2015">2015</option><option value="2016">2016</option><option value="2017">2017</option><option value="2018">2018</option><option value="2019">2019</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select>
+</div></fieldset>
+<button class="btn" onClick="{{resetMf}}" disabled="{{mfClean}}" style="height: 38px; margin-left: auto">Reset</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border-radius: 22px; padding: 14px 18px; display: flex; align-items: center; gap: 14px">
+<span style="width: 42px; height: 42px; border-radius: 14px; background: #EAF0FF; color: #2152E8; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"></path><path d="M9 13l2 2 4-4"></path></svg></span>
+<span class="num" style="font-size: 32px; font-weight: 500; line-height: 1">{{mStats.studies}}</span>
+<span style="font-size: 13px; color: #4B5059; line-height: 1.35">validated studies<br>in current view</span>
+</div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 14px 18px; display: flex; align-items: center; gap: 14px">
+<span style="width: 42px; height: 42px; border-radius: 14px; background: #EAF0FF; color: #2152E8; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"></path></svg></span>
+<span class="num" style="font-size: 32px; font-weight: 500; line-height: 1">{{mStats.countries}}</span>
+<span style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4B5059">of 8 countries covered</span>
+<span style="display: flex; gap: 3px">
+<sc-for list="{{mStats.codes}}" as="cc" hint-placeholder-count="8"><span title="{{cc.name}}" style="font-size: 10px; font-weight: 700; border-radius: 6px; padding: 2px 5px; {{cc.style}}">{{cc.code}}</span></sc-for>
+</span>
+</span>
+</div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 14px 18px; display: flex; align-items: center; gap: 14px">
+<span class="gap" style="width: 42px; height: 42px; border-radius: 14px; flex-shrink: 0"></span>
+<span class="num" style="font-size: 32px; font-weight: 500; line-height: 1">{{mStats.gaps}}</span>
+<span style="font-size: 13px; color: #4B5059; line-height: 1.35">evidence gaps<br>of {{mStats.cells}} cells in this map</span>
+</div>
+</div>
+<div style="flex-grow: 1; min-height: 0; display: flex; gap: 12px">
+<div style="flex-grow: 1; min-width: 0; background: #FFFFFF; border-radius: 22px; padding: 18px 20px 14px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: flex-start; gap: 12px">
+<div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 21px; font-weight: 500">{{mAxis.title}}</h2>
+<span style="font-size: 13px; color: #6B7079">{{mModeHint}} Click any cell to see its studies.</span>
+</div>
+</div>
+<sc-if value="{{hasLastChange}}" hint-placeholder-val="{{ false }}">
+<div style="align-self: flex-start; display: flex; align-items: center; gap: 10px; background: #FFF4D1; border-radius: 999px; padding: 6px 14px; color: #3D2E00; font-size: 12px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #F5B301"></span><span style="font-weight: 700">+1 just now</span><span>{{lastChangeText}}</span></div>
+</sc-if>
+<div class="scroll" style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px">
+<div style="display: grid; grid-template-columns: {{mGridCols}}; gap: 4px; align-items: end; position: sticky; top: 0; background: #FFFFFF; z-index: 1; padding-bottom: 2px">
+<span style="font-size: 11px; font-weight: 700; color: #8A8F98; padding: 0 0 8px 2px; text-transform: uppercase; letter-spacing: 0.05em">{{mAxis.corner}}</span>
+<sc-for list="{{mCols}}" as="c" hint-placeholder-count="6">
+<span style="font-size: 11px; font-weight: 600; color: #4B5059; line-height: 1.25; text-align: center; padding: 0 4px 8px; border-bottom: 2px solid #ECEDF0">{{c.label}}</span>
+</sc-for>
+</div>
+<sc-for list="{{mRows}}" as="row" hint-placeholder-count="8">
+<div style="display: grid; grid-template-columns: {{mGridCols}}; gap: 4px; align-items: center">
+<span style="font-size: 13px; font-weight: 500; line-height: 1.25; padding-right: 8px; {{row.style}}">{{row.label}}</span>
+<sc-for list="{{row.cells}}" as="cell" hint-placeholder-count="6">
+<button class="{{cell.cls}}" style="{{cell.style}}" onClick="{{cell.open}}" aria-label="{{cell.title}}" aria-pressed="{{cell.selected}}" title="{{cell.title}}">
+<sc-if value="{{modeCountOn}}" hint-placeholder-val="{{ true }}">{{cell.text}}</sc-if>
+<sc-if value="{{modeBubbleOn}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; justify-content: center; gap: 3px"><sc-for list="{{cell.bubbles}}" as="bb" hint-placeholder-count="2"><span style="{{bb.style}}"></span></sc-for></span></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: #4B5059; padding-top: 8px; border-top: 1px solid #F0F1F3">
+<span style="display: flex; align-items: center; gap: 6px; white-space: nowrap"><span class="gap" style="width: 20px; height: 14px; border-radius: 5px"></span>Evidence gap</span>
+<sc-if value="{{modeCountOn}}" hint-placeholder-val="{{ true }}">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 20px; height: 14px; border-radius: 5px; background: #E3EBFF"></span>1</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 20px; height: 14px; border-radius: 5px; background: #B3C7FB"></span>2</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 20px; height: 14px; border-radius: 5px; background: #6E91F2"></span>3</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 20px; height: 14px; border-radius: 5px; background: #2152E8"></span>4+ studies</span>
+</sc-if>
+<sc-if value="{{modeBubbleOn}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{designLegend}}" as="dl" hint-placeholder-count="4"><span style="display: flex; align-items: center; gap: 6px; white-space: nowrap"><span style="width: 11px; height: 11px; border-radius: 6px; {{dl.style}}"></span>{{dl.label}}</span></sc-for>
+<span style="color: #8A8F98; white-space: nowrap">Bigger bubble = more studies</span>
+</sc-if>
+</div>
+</div>
+<sc-if value="{{pcOpen}}" hint-placeholder-val="{{ false }}">
+<aside aria-label="Cell studies" style="width: 372px; flex-shrink: 0; background: #FFFFFF; border-radius: 22px; display: flex; flex-direction: column; min-height: 0; overflow: hidden">
+<div style="padding: 18px 18px 14px 20px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid #F0F1F3">
+<div style="display: flex; align-items: flex-start; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1">
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3">{{pc.title}}</h2>
+<span style="font-size: 12px; color: #6B7079">{{pc.countText}}</span>
+</div>
+<button class="btn" onClick="{{closeCell}}" aria-label="Close" style="width: 34px; height: 34px; padding: 0; flex-shrink: 0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+<span style="font-size: 12px; font-weight: 700; border-radius: 999px; padding: 4px 10px; {{pc.levelStyle}}">{{pc.level}}</span>
+<sc-for list="{{pc.chips}}" as="ch" hint-placeholder-count="2"><span style="font-size: 12px; font-weight: 500; border-radius: 999px; padding: 4px 10px; background: #F2F3F5; color: #4B5059">{{ch.label}}</span></sc-for>
+</div>
+<sc-if value="{{pc.hasStudies}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px"><sc-for list="{{pc.mix}}" as="mx" hint-placeholder-count="2"><span style="{{mx.style}}"></span></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: #4B5059"><sc-for list="{{pc.mix}}" as="mx" hint-placeholder-count="2"><span style="display: flex; align-items: center; gap: 5px"><span style="width: 8px; height: 8px; border-radius: 4px; {{mx.dot}}"></span>{{mx.label}} {{mx.n}}</span></sc-for></div>
+</div>
+</sc-if>
+</div>
+<div class="scroll" style="flex-grow: 1; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{pc.studies}}" as="s" hint-placeholder-count="3">
+<div style="border: 1px solid #ECEDF0; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 10px; align-items: flex-start">
+<span style="width: 30px; height: 30px; flex-shrink: 0; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; {{s.srcStyle}}">{{s.srcBadge}}</span>
+<span style="display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 13px; font-weight: 600; line-height: 1.35">{{s.title}}</span>
+<span style="font-size: 12px; color: #6B7079">{{s.authors}}</span>
+<span style="font-size: 12px; color: #6B7079">{{s.meta}}</span>
+</span>
+</div>
+<button class="btn btn-xs" onClick="{{s.open}}" style="align-self: flex-start; color: #2152E8">View details</button>
+</div>
+</sc-for>
+<sc-if value="{{pc.isGap}}" hint-placeholder-val="{{ false }}">
+<div class="gap" style="border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; font-weight: 700; color: #16181D">No validated studies here yet</span>
+<span style="font-size: 13px; color: #4B5059; line-height: 1.45">No approved study covers this combination{{pc.gapScope}}. This is where new research or a targeted search could add value.</span>
+</div>
+<div style="font-size: 12px; font-weight: 700; color: #16181D; padding: 6px 2px 0">{{pc.pipeTitle}}</div>
+<sc-for list="{{pc.pipeline}}" as="pp" hint-placeholder-count="1">
+<div style="border: 1px solid #ECEDF0; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; line-height: 1.35">{{pp.title}}</span>
+<span style="display: flex; align-items: center; gap: 8px">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; border-radius: 999px; padding: 3px 9px; {{pp.chip}}"><span style="width: 6px; height: 6px; border-radius: 3px; {{pp.dot}}"></span>{{pp.status}}</span>
+<sc-if value="{{pp.canReview}}" hint-placeholder-val="{{ false }}"><button class="btn btn-xs" onClick="{{pp.review}}" style="margin-left: auto; color: #2152E8">Review in Validate</button></sc-if>
+</span>
+</div>
+</sc-for>
+</sc-if>
+</div>
+<div style="padding: 12px 14px 14px; border-top: 1px solid #F0F1F3">
+<button class="btn btn-primary" onClick="{{pc.viewAll}}" disabled="{{pc.noStudies}}" style="width: 100%; height: 46px; font-size: 14px">{{pc.viewAllText}}</button>
+</div>
+</aside>
+</sc-if>
+</div>
+</section>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const COUNTRIES = ['Ghana','Kenya','Uganda','Nigeria','Ethiopia','Rwanda','Tanzania','Senegal'];
+const SECTORS = ['Education','Health','Agriculture','Social protection','WASH','Livelihoods & finance'];
+const INT = {CT:'Cash transfers',SF:'School feeding',CHW:'Community health workers',MF:'Microfinance & savings groups',AE:'Agricultural extension',TT:'Teacher training',WASH:'WASH infrastructure',MH:'Mobile health (mHealth)'};
+const INT_KEYS = ['CT','SF','CHW','MF','AE','TT','WASH','MH'];
+const INT_SECTOR = {CT:'Social protection',SF:'Education',CHW:'Health',MF:'Livelihoods & finance',AE:'Agriculture',TT:'Education',WASH:'WASH',MH:'Health'};
+const OUT = {LO:'Learning outcomes',EN:'School enrolment & attendance',CN:'Child nutrition',MCH:'Maternal & child health',HI:'Household income',FS:'Food security'};
+const OUT_KEYS = ['LO','EN','CN','MCH','HI','FS'];
+const FIELDS = [
+  ['title','Title','meta','text'],['authors','Authors','meta','text'],['year','Year','meta','text'],['doi','DOI','meta','text'],['pubType','Publication type','meta','pubType'],['language','Language','meta','language'],
+  ['country','Geography','tag','country'],['sector','Sector','tag','sector'],['intervention','Intervention','tag','intervention'],['outcome','Outcome','tag','outcome'],['population','Population','tag','population'],['design','Study design','tag','design']
+];
+function pubTypeFor(id, design){ return id % 9 === 0 ? 'Report' : (design === 'Qualitative' || design === 'Mixed methods') && id % 2 === 0 ? 'Working paper' : 'Journal article'; }
+function mockDoi(year, n){ return '10.0000/aep.' + year + '.' + String(n).padStart(3, '0'); }
+const STATUSES = ['queued','processing','awaiting review','approved','rejected'];
+const CHIP = {
+  'queued':'background:#F0F1F4;color:#4B5059',
+  'processing':'background:#E6EDFF;color:#1D47C8',
+  'awaiting review':'background:#FFF1D6;color:#7A5200',
+  'approved':'background:#E3F6EA;color:#146C3A',
+  'rejected':'background:#FDECEA;color:#B3261E'
+};
+const DOT = {'queued':'background:#8A8F98','processing':'background:#2152E8','awaiting review':'background:#E0A100','approved':'background:#1E9E5A','rejected':'background:#D93A2F'};
+const DGROUPS = [
+  {label:'RCT', designs:['RCT'], color:'#2152E8'},
+  {label:'Quasi-experimental', designs:['Quasi-experimental'], color:'#E0A100'},
+  {label:'Observational', designs:['Cohort','Cross-sectional'], color:'#1E9E5A'},
+  {label:'Qualitative & mixed', designs:['Qualitative','Mixed methods'], color:'#9AA0A8'}
+];
+const AV = {A:'background:#DCE6FF;color:#1D47C8', B:'background:#DDF3E5;color:#146C3A'};
+const REV = {A:'Reviewer A', B:'Reviewer B'};
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// id, title, authors, year, country, intervention, outcome, population, design, status, source, retrieved, addedBy
+const SEED = [
+[1,'Effects of unconditional cash transfers on secondary school enrolment in western Kenya','Otieno J, Wafula P, Kamau L',2019,'Kenya','CT','EN','Adolescent girls','RCT','approved','OpenAlex','2026-08-04','A'],
+[2,'Unconditional cash transfers and household consumption in northern Ghana','Abubakari S, Owusu E',2018,'Ghana','CT','HI','Low-income households','Quasi-experimental','approved','OpenAlex','2026-08-04','A'],
+[3,'Safety-net transfers and household food security in rural Ethiopia','Tadesse B, Alemu H, Girma T',2017,'Ethiopia','CT','FS','Low-income households','Quasi-experimental','approved','OpenAlex','2026-08-04','A'],
+[4,'Cash transfers and child stunting: a cluster randomised trial in northern Nigeria','Bello A, Musa Y, Okafor C',2021,'Nigeria','CT','CN','Children under 5','RCT','approved','OpenAlex','2026-08-05','B'],
+[5,'School feeding and primary enrolment in rural Ghana: a difference-in-differences analysis','Mensah K, Boateng A',2016,'Ghana','SF','EN','School-age children','Quasi-experimental','approved','Upload','2026-08-05','B'],
+[6,'Locally sourced school meals and literacy among lower-primary pupils in Kenya','Njoroge M, Achieng R',2020,'Kenya','SF','LO','School-age children','RCT','approved','OpenAlex','2026-08-05','A'],
+[7,'Fortified school meals and anaemia among Ugandan schoolchildren','Nakato S, Okello D',2015,'Uganda','SF','CN','School-age children','RCT','approved','OpenAlex','2026-08-06','A'],
+[8,'Community health worker home visits and facility delivery in Rwanda','Uwase C, Habimana J',2018,'Rwanda','CHW','MCH','Women','Quasi-experimental','approved','OpenAlex','2026-08-06','B'],
+[9,'Health extension workers and antenatal care uptake in Amhara, Ethiopia','Bekele M, Worku A',2019,'Ethiopia','CHW','MCH','Women','Mixed methods','approved','Upload','2026-08-06','B'],
+[10,'Community-based management of acute malnutrition by lay health workers in Tanzania','Mushi E, Kweka P',2017,'Tanzania','CHW','CN','Children under 5','Cohort','approved','OpenAlex','2026-08-07','A'],
+[11,'Group microcredit and enterprise profits among women traders in Kampala','Namuli J, Ssempijja R',2016,'Uganda','MF','HI','Women','RCT','approved','OpenAlex','2026-08-07','A'],
+[12,'Village savings and loan associations and household income in rural Senegal','Diop A, Ndiaye F',2020,'Senegal','MF','HI','Low-income households','RCT','approved','OpenAlex','2026-08-07','B'],
+[13,'Savings groups and seasonal food insecurity in central Tanzania','Mrema G, Swai N',2019,'Tanzania','MF','FS','Low-income households','Quasi-experimental','approved','Upload','2026-08-10','B'],
+[14,'Farmer field schools and smallholder maize income in Kenya','Kiprono D, Mutua S',2015,'Kenya','AE','HI','Smallholder farmers','Quasi-experimental','approved','OpenAlex','2026-08-10','A'],
+[15,'Agricultural extension contact and household dietary diversity in Ethiopia','Gebre Y, Hailu D',2020,'Ethiopia','AE','FS','Smallholder farmers','Quasi-experimental','approved','OpenAlex','2026-08-10','A'],
+[16,'Mobile advisory services and crop income among smallholder farmers in Nigeria','Adeyemi T, Eze N',2022,'Nigeria','AE','HI','Smallholder farmers','RCT','approved','OpenAlex','2026-08-11','B'],
+[17,'Extension services and food security among cocoa-farming households in Ghana','Asante F, Darko R',2018,'Ghana','AE','FS','Smallholder farmers','Mixed methods','approved','Upload','2026-08-11','A'],
+[18,'Structured pedagogy and early grade reading outcomes in Kenya','Wambui E, Omondi K',2017,'Kenya','TT','LO','School-age children','RCT','approved','OpenAlex','2026-08-11','A'],
+[19,'Teacher coaching and mother-tongue literacy in northern Uganda','Akello G, Opio T',2019,'Uganda','TT','LO','School-age children','RCT','approved','OpenAlex','2026-08-12','B'],
+[20,'In-service teacher training and numeracy in Ghanaian public primary schools','Addo P, Quaye E',2021,'Ghana','TT','LO','School-age children','Quasi-experimental','approved','OpenAlex','2026-08-12','A'],
+[21,'Teacher professional development and pupil retention in Senegalese primary schools','Sarr M, Fall I',2020,'Senegal','TT','EN','School-age children','Qualitative','approved','Upload','2026-08-12','B'],
+[22,'Household water treatment and child growth in rural Kenya','Chebet L, Were F',2018,'Kenya','WASH','CN','Children under 5','RCT','approved','OpenAlex','2026-08-13','A'],
+[23,'Improved household sanitation and diarrhoeal disease among under-fives in Nigeria','Olawale B, Ibrahim H',2019,'Nigeria','WASH','MCH','Children under 5','Cohort','approved','OpenAlex','2026-08-13','B'],
+[24,'School latrine construction and girls’ attendance in Ethiopia','Assefa T, Mekonnen L',2016,'Ethiopia','WASH','EN','Adolescent girls','Quasi-experimental','approved','OpenAlex','2026-08-13','A'],
+[25,'SMS reminders and antenatal care attendance in Ghana','Ofori A, Tetteh J',2017,'Ghana','MH','MCH','Women','RCT','approved','OpenAlex','2026-08-14','A'],
+[26,'Text-message reminders and childhood immunisation completion in Kenya','Mwangi P, Adhiambo S',2020,'Kenya','MH','MCH','Women','RCT','approved','OpenAlex','2026-08-14','B'],
+[27,'mHealth decision support and maternal referrals by community health workers in Tanzania','Lyimo R, Massawe J',2021,'Tanzania','MH','MCH','Women','Mixed methods','approved','Upload','2026-08-14','B'],
+[28,'Conditional cash transfers and test scores among primary pupils in Rwanda','Mugisha E, Ingabire A',2022,'Rwanda','CT','LO','School-age children','Quasi-experimental','approved','OpenAlex','2026-08-17','A'],
+[29,'School meals and household food security during the lean season in Tanzania','Kimaro H, Nyerere B',2023,'Tanzania','SF','FS','Low-income households','Quasi-experimental','awaiting review','OpenAlex','2026-09-24','A'],
+[30,'Mobile nutrition counselling and infant feeding practices in Uganda','Nansubuga R, Mugabi K',2022,'Uganda','MH','CN','Children under 5','RCT','awaiting review','Upload','2026-09-24','B'],
+[31,'Cash transfers and facility-based delivery in Senegal','Ba K, Sow M',2021,'Senegal','CT','MCH','Women','Quasi-experimental','awaiting review','OpenAlex','2026-09-25','A'],
+[32,'Structured pedagogy and early-grade reading outcomes in Kenya: a cluster randomised trial','Wambui E, Omondi K',2017,'Kenya','TT','LO','School-age children','RCT','awaiting review','Upload','2026-09-25','B'],
+[33,'Piped water access, women’s time use and earnings in Ghana','Amoah D, Sarpong L',2022,'Ghana','WASH','HI','Women','Mixed methods','awaiting review','OpenAlex','2026-09-26','A'],
+[34,'Nutrition-sensitive agricultural extension and child diets in Rwanda','Niyonsaba J, Mukamana D',2021,'Rwanda','AE','CN','Children under 5','RCT','awaiting review','OpenAlex','2026-09-26','A'],
+[35,'Microfinance access and children’s schooling in Kenya','Kariuki B, Nyambura W',2018,'Kenya','MF','EN','School-age children','Quasi-experimental','awaiting review','Upload','2026-09-26','B'],
+[36,'Teacher attendance incentives and pupil attendance in Tanzania','Mollel A, Shayo C',2019,'Tanzania','TT','EN','School-age children','RCT','awaiting review','OpenAlex','2026-09-27','A'],
+[37,'Community volunteers and infant and young child feeding in northern Nigeria','Usman F, Garba S',2020,'Nigeria','CHW','CN','Children under 5','Cohort','awaiting review','OpenAlex','2026-09-27','B'],
+[38,'Cash plus livelihoods support and food consumption in refugee-hosting districts of Uganda','Okot P, Achan M',2022,'Uganda','CT','FS','Low-income households','RCT','awaiting review','Upload','2026-09-27','A'],
+[39,'Handwashing promotion and diarrhoea among schoolchildren in Tanzania','Mbwambo J, Lema F',2019,'Tanzania','WASH','MCH','School-age children','RCT','processing','OpenAlex','2026-09-28','B'],
+[40,'Input subsidies with extension and coffee farm income in Uganda','Byaruhanga S, Tumusiime E',2020,'Uganda','AE','HI','Smallholder farmers','Quasi-experimental','processing','OpenAlex','2026-09-28','A'],
+[41,'Teacher training for English-medium instruction and reading in Rwanda','Nshimiyimana P, Umutoni G',2021,'Rwanda','TT','LO','School-age children','Mixed methods','processing','Upload','2026-09-29','B'],
+[42,'Conditional cash transfers and transition to junior high school in Ghana','Agyeman K, Frimpong N',2023,'Ghana','CT','EN','Adolescent girls','Quasi-experimental','processing','OpenAlex','2026-09-29','A'],
+[43,'Voice-message health information for pregnant women in Senegal','Gueye A, Diallo O',2022,'Senegal','MH','MCH','Women','RCT','queued','OpenAlex','2026-09-29','A'],
+[44,'Home-grown school feeding and nutritional status of primary pupils in Nigeria','Okonkwo I, Adebayo O',2021,'Nigeria','SF','CN','School-age children','Cross-sectional','queued','Upload','2026-09-29','B'],
+[45,'Microfinance loans and livestock assets in northern Ethiopia','Berhe G, Kidane S',2014,'Ethiopia','MF','HI','Low-income households','Quasi-experimental','queued','OpenAlex','2026-09-29','A'],
+[46,'Village health teams and postnatal care in eastern Uganda','Wamala J, Kisakye A',2020,'Uganda','CHW','MCH','Women','Mixed methods','queued','Upload','2026-09-29','B'],
+[47,'Remittance flows and consumer spending in Lagos','Chukwu E, Balogun K',2015,'Nigeria','CT','HI','Low-income households','Cross-sectional','rejected','OpenAlex','2026-08-18','A'],
+[48,'Commentary: the future of school feeding in West Africa','Faye S',2019,'Senegal','SF','EN','School-age children','Qualitative','rejected','Upload','2026-08-18','B'],
+[49,'Water kiosks and school attendance (conference abstract)','Kerubo N',2021,'Kenya','WASH','EN','School-age children','Cross-sectional','rejected','OpenAlex','2026-08-19','A'],
+[50,'Fertiliser prices and maize market integration in Ghana, 2010–2014','Osei-Bonsu K',2016,'Ghana','AE','FS','Smallholder farmers','Cross-sectional','rejected','OpenAlex','2026-08-19','B']
+];
+
+const OPENALEX_MOCK = [
+['Cash transfers and skilled birth attendance in rural Kenya: a cluster randomised trial','Ouma G, Nekesa J',2024,'Kenya','CT','MCH','Women','RCT'],
+['Nutrition-sensitive extension and child dietary diversity in northern Ghana','Alhassan I, Yeboah M',2023,'Ghana','AE','CN','Children under 5','Quasi-experimental'],
+['Inclusive-pedagogy teacher training and enrolment of children with disabilities in Ethiopia','Tesfaye A, Abebe R',2024,'Ethiopia','TT','EN','School-age children','Mixed methods'],
+['Community-led total sanitation and child diarrhoea in Rwanda','Hakizimana E, Mukeshimana C',2023,'Rwanda','WASH','MCH','Children under 5','Quasi-experimental'],
+['Savings groups and household food consumption in north-central Nigeria','Danjuma S, Ogbu C',2024,'Nigeria','MF','FS','Low-income households','RCT']
+];
+const UPLOAD_POOL = [
+['Kenya','CT','HI','Low-income households','Quasi-experimental'],
+['Nigeria','SF','LO','School-age children','RCT'],
+['Senegal','CHW','MCH','Women','Mixed methods'],
+['Uganda','AE','FS','Smallholder farmers','Cross-sectional']
+];
+
+function pad(n){ return String(n).padStart(2,'0'); }
+function todayISO(){ const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
+function addDays(iso, n){ const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate()+n); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
+function fmt(iso){ if (!iso) return '—'; const p = iso.split('-'); return parseInt(p[2],10) + ' ' + MONTHS[parseInt(p[1],10)-1] + ' ' + p[0]; }
+function conf(id, i){ return 0.58 + ((id * 37 + i * 53) % 40) / 100; }
+function allFieldsMap(v){ const o = {}; FIELDS.forEach(f => { o[f[0]] = v; }); return o; }
+function designPhrase(d){ return ({'RCT':'a randomised controlled trial','Quasi-experimental':'a quasi-experimental study','Cohort':'a prospective cohort study','Cross-sectional':'a cross-sectional survey','Mixed methods':'a mixed-methods evaluation','Qualitative':'a qualitative study'})[d] || 'a study'; }
+function makePdf(s){
+  const int = s.intervention.toLowerCase(), out = s.outcome.toLowerCase();
+  return [
+    {h:'Background', t:'Evidence on whether ' + int + ' improve ' + out + ' in ' + s.country + ' remains limited, particularly for ' + s.population.toLowerCase() + '.'},
+    {h:'Methods', t:'We conducted ' + designPhrase(s.design) + ' examining the effect of ' + int + ' on ' + out + ' among ' + s.population.toLowerCase() + ' in ' + s.country + '.'},
+    {h:'Results', t:'[Results text as extracted from the source PDF would appear here.]'},
+    {h:'Conclusions', t:'[Conclusions text as extracted from the source PDF would appear here.]'}
+  ];
+}
+function mk(r){
+  const s = {id:r[0], title:r[1], authors:r[2], year:r[3], country:r[4], intervention:INT[r[5]], outcome:OUT[r[6]], sector:INT_SECTOR[r[5]], population:r[7], design:r[8], status:r[9], source:r[10], retrieved:r[11], addedBy:REV[r[12]]};
+  s.doi = mockDoi(s.year, s.id); s.pubType = pubTypeFor(s.id, s.design); s.language = 'English';
+  if (s.source === 'Upload' && s.id % 2 === 0) s.doi = null;
+  s.batch = s.retrieved >= '2026-09-01';
+  s.dupOf = s.id === 32 ? 18 : null;
+  s.dupState = s.dupOf ? 'open' : null;
+  s.conf = {}; FIELDS.forEach((f, i) => { s.conf[f[0]] = conf(s.id, i); });
+  s.review = {A:{}, B:{}}; s.edited = {}; s.approvals = []; s.rejected = null;
+  if (s.status === 'approved') {
+    s.review = {A:allFieldsMap('approved'), B:allFieldsMap('approved')};
+    s.approvals = [{r:'A', date:addDays(s.retrieved, 2)}, {r:'B', date:addDays(s.retrieved, 4)}];
+  }
+  if (s.id === 29 || s.id === 30) { s.review.A = allFieldsMap('approved'); s.approvals = [{r:'A', date:'2026-09-28'}]; }
+  if (s.status === 'rejected') { s.rejected = {r:'A', date:addDays(s.retrieved, 2)}; }
+  s.pdf = makePdf(s);
+  s.file = s.title.toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0, 28) + '.pdf';
+  return s;
+}
+
+class Component extends DCLogic {
+  initState(){
+    return {
+      screen:'ingest', reviewer:'A', studies: SEED.map(mk), selectedId:null, editing:null,
+      filters:{country:'', sector:'', design:'', yFrom:'2014', yTo:'2026'}, cellFilter:null,
+      mapAxis:'io', mapMode:'count', mf:{country:'', sector:'', population:'', design:'', yFrom:'2014', yTo:'2026'}, mapCell:null,
+      drawerId:null, lastChange:null, query:'', importMsg:'', imported:false, importing:false,
+      uploadMsg:'', dragOver:false, flash:'', nextId:101, uploadN:0
+    };
+  }
+  S(){
+    if (this.state && this.state.studies) return this.state;
+    if (!this._init) this._init = this.initState();
+    return this._init;
+  }
+  upd(fn){
+    this.setState(prev => {
+      const base = (prev && prev.studies) ? prev : this.S();
+      const patch = typeof fn === 'function' ? fn(base) : fn;
+      return Object.assign({}, base, patch);
+    });
+  }
+  patchStudy(id, fn){
+    this.upd(b => ({ studies: b.studies.map(s => s.id === id ? fn(Object.assign({}, s), b) : s) }));
+  }
+
+  // ---------- ingest ----------
+  addStudies(items){
+    this.upd(b => {
+      let next = b.nextId;
+      const made = items.map(it => { const s = Object.assign({}, it, {id: next++}); return s; });
+      made.forEach((s, i) => {
+        setTimeout(() => this.patchStudy(s.id, x => { if (x.status === 'queued') x.status = 'processing'; return x; }), 1400 + i * 350);
+        setTimeout(() => this.patchStudy(s.id, x => { if (x.status === 'processing') x.status = 'awaiting review'; return x; }), 3800 + i * 700);
+      });
+      return { studies: made.concat(b.studies), nextId: next };
+    });
+  }
+  baseNew(fields, source, rev){
+    const s = {title:fields.title, authors:fields.authors, year:fields.year, country:fields.country, intervention:INT[fields.int], outcome:OUT[fields.out], sector:INT_SECTOR[fields.int], population:fields.pop, design:fields.design,
+      doi:fields.doi || null, pubType:fields.pubType || 'Journal article', language:'English',
+      status:'queued', source:source, retrieved:todayISO(), addedBy:REV[rev], batch:true, dupOf:null, dupState:null,
+      review:{A:{}, B:{}}, edited:{}, approvals:[], rejected:null, fresh:true};
+    s.conf = {}; FIELDS.forEach((f, i) => { s.conf[f[0]] = conf(fields.seed, i); });
+    if (source === 'Upload') { s.conf.authors = 0.41; s.conf.year = 0.44; s.conf.doi = 0.38; s.conf.pubType = 0.52; }
+    s.pdf = makePdf(s);
+    s.file = fields.file || (s.title.toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0, 28) + '.pdf');
+    return s;
+  }
+  handleFiles(list){
+    const files = Array.prototype.slice.call(list || []);
+    const ok = files.filter(f => /\.(pdf|docx)$/i.test(f.name));
+    const skipped = files.length - ok.length;
+    const b = this.S();
+    if (!ok.length) { this.upd({uploadMsg: skipped ? 'Only PDF and DOCX files can be uploaded.' : '', dragOver:false}); return; }
+    const items = ok.map((f, i) => {
+      const p = UPLOAD_POOL[(b.uploadN + i) % UPLOAD_POOL.length];
+      const title = f.name.replace(/\.(pdf|docx)$/i,'').replace(/[_\-]+/g,' ').replace(/\s+/g,' ').trim();
+      return this.baseNew({title: title || f.name, authors:'Not detected', year:null, doi:null, pubType:'Report', country:p[0], int:p[1], out:p[2], pop:p[3], design:p[4], seed:200 + b.uploadN + i, file:f.name}, 'Upload', b.reviewer);
+    });
+    this.upd(x => ({uploadN: x.uploadN + ok.length, dragOver:false, uploadMsg: ok.length + (ok.length === 1 ? ' file' : ' files') + ' added to the batch' + (skipped ? ' · ' + skipped + ' skipped (not PDF or DOCX)' : '') + '.'}));
+    this.addStudies(items);
+  }
+  doImport(){
+    const b = this.S();
+    const q = (b.query || '').trim();
+    if (!q) { this.upd({importMsg:'Enter a search string to import.'}); return; }
+    if (b.imported) { this.upd({importMsg:'0 new items for “' + q + '”. Matching works are already in the library.'}); return; }
+    this.upd({importing:true, importMsg:'Querying OpenAlex…'});
+    setTimeout(() => {
+      const rev = this.S().reviewer;
+      const items = OPENALEX_MOCK.map((r, i) => this.baseNew({title:r[0], authors:r[1], year:r[2], country:r[3], int:r[4], out:r[5], pop:r[6], design:r[7], doi:mockDoi(r[2], 150 + i), seed:150 + i}, 'OpenAlex', rev));
+      this.upd({importing:false, imported:true, importMsg:'5 new items imported for “' + q + '”.'});
+      this.addStudies(items);
+    }, 900);
+  }
+
+  // ---------- validate ----------
+  queueOf(b){
+    return b.studies.filter(s => s.status === 'awaiting review').sort((x, y) => (y.approvals.length - x.approvals.length) || (x.retrieved < y.retrieved ? -1 : x.retrieved > y.retrieved ? 1 : x.id - y.id));
+  }
+  fieldAct(id, key, act){
+    this.patchStudy(id, (s, b) => {
+      const r = b.reviewer;
+      s.review = Object.assign({}, s.review, {[r]: Object.assign({}, s.review[r], {[key]: act})});
+      return s;
+    });
+    this.upd({flash:''});
+  }
+  startEdit(s, key){
+    const v = s[key]; const draft = {value: v == null || v === 'Not detected' ? '' : String(v)};
+    this.upd({editing:{id:s.id, key:key, draft:draft}, flash:''});
+  }
+  setDraft(k, v){ this.upd(b => ({editing: b.editing ? Object.assign({}, b.editing, {draft: Object.assign({}, b.editing.draft, {[k]: v})}) : null})); }
+  saveEdit(){
+    const b = this.S(); const e = b.editing; if (!e) return;
+    this.patchStudy(e.id, (s, bb) => {
+      const r = bb.reviewer;
+      const v = String(e.draft.value || '').trim();
+      if (e.key === 'year') { const y = parseInt(v, 10); if (!isNaN(y)) s.year = y; }
+      else if (v) s[e.key] = v;
+      s.edited = Object.assign({}, s.edited, {[e.key]: r});
+      s.review = Object.assign({}, s.review, {[r]: Object.assign({}, s.review[r], {[e.key]: 'edited'})});
+      return s;
+    });
+    this.upd({editing:null});
+  }
+  approveStudy(id){
+    this.upd(b => {
+      const r = b.reviewer; const t = todayISO();
+      let lastChange = b.lastChange, flash = b.flash, selectedId = b.selectedId;
+      const studies = b.studies.map(s0 => {
+        if (s0.id !== id || s0.status !== 'awaiting review') return s0;
+        if (s0.approvals.some(a => a.r === r)) return s0;
+        const s = Object.assign({}, s0);
+        s.approvals = s0.approvals.concat([{r:r, date:t}]);
+        const distinct = {}; s.approvals.forEach(a => { distinct[a.r] = true; });
+        if (Object.keys(distinct).length >= 2) {
+          s.status = 'approved';
+          lastChange = {id:s.id, title:s.title, io:s.intervention + '|' + s.outcome, cs:s.country + '|' + s.sector, intervention:s.intervention, outcome:s.outcome, country:s.country, sector:s.sector, at:Date.now()};
+          flash = '“' + s.title + '” approved by Reviewer A and Reviewer B. It is now in Search and on the Evidence Map.';
+          selectedId = null;
+        } else {
+          flash = 'Approval 1 of 2 recorded. A different reviewer must give the second approval.';
+        }
+        return s;
+      });
+      return {studies:studies, lastChange:lastChange, flash:flash, selectedId:selectedId, editing:null};
+    });
+  }
+  rejectStudy(id){
+    this.upd(b => ({
+      studies: b.studies.map(s => s.id === id ? Object.assign({}, s, {status:'rejected', rejected:{r:b.reviewer, date:todayISO()}}) : s),
+      flash:'Study rejected by ' + REV[b.reviewer] + '. It will not appear in Search or on the Evidence Map.',
+      selectedId:null, editing:null
+    }));
+  }
+
+  // ---------- render ----------
+  renderVals(){
+    const b = this.S();
+    const studies = b.studies;
+    const byId = {}; studies.forEach(s => { byId[s.id] = s; });
+    const approved = studies.filter(s => s.status === 'approved');
+    const scr = b.screen;
+    const titles = {ingest:['Ingest','Data sources → document processing → AI extraction'], validate:['Validate','Human validation · two independent reviewers approve each study'], search:['Search','Approved studies in the evidence database'], map:['Evidence Map','Approved evidence by taxonomy, with gaps shown']};
+    const queue = this.queueOf(b);
+
+    const go = k => () => this.upd({screen:k, drawerId:null, editing:null});
+    const navVals = {goIngest:go('ingest'), goValidate:go('validate'), goSearch:go('search'), goMap:go('map'),
+      curIngest: scr === 'ingest' ? 'page' : 'false', curValidate: scr === 'validate' ? 'page' : 'false', curSearch: scr === 'search' ? 'page' : 'false', curMap: scr === 'map' ? 'page' : 'false',
+      hasQueue: queue.length > 0, badgeStyle: scr === 'validate' ? 'background:#FFFFFF;color:#2152E8' : 'background:#16181D;color:#FFFFFF'};
+
+    // ingest
+    const cnt = st => studies.filter(s => s.status === st).length;
+    const stageDefs = [['queued','Queued','Waiting for document processing'],['processing','Processing','PDF extraction, cleaning, AI extraction'],['awaiting review','Awaiting review','Two reviewers must approve'],['approved','Approved','Live in Search and the Evidence Map']];
+    const stages = stageDefs.map((d, i) => ({step:String(i + 1), label:d[1], cap:d[2], n:cnt(d[0]), style: d[0] === 'approved' ? 'background:#FFFFFF;color:#16181D;border-color:#FFFFFF' : '', stepStyle: d[0] === 'approved' ? 'background:#E3F6EA;color:#146C3A' : 'background:rgba(255,255,255,0.2)'}));
+    const batch = studies.filter(s => s.batch).sort((x, y) => (x.retrieved < y.retrieved ? 1 : x.retrieved > y.retrieved ? -1 : y.id - x.id));
+    const batchRows = batch.map(s => {
+      const orig = s.dupOf ? byId[s.dupOf] : null;
+      return {title:s.title, source:s.source, retrieved:fmt(s.retrieved), addedBy:s.addedBy,
+        status:s.status.charAt(0).toUpperCase() + s.status.slice(1), chip:CHIP[s.status], dot:DOT[s.status],
+        srcBadge: s.source === 'OpenAlex' ? 'OA' : (/\.docx$/i.test(s.file || '') ? 'DOC' : 'PDF'),
+        srcStyle: s.source === 'OpenAlex' ? 'background:#16181D;color:#FFFFFF' : (/\.docx$/i.test(s.file || '') ? 'background:#E6EDFF;color:#1D47C8' : 'background:#FDECEA;color:#B3261E'),
+        rowStyle: s.dupState === 'open' ? 'background:#FFF8E5' : (s.fresh ? 'background:#F4F7FF' : 'background:#FAFAFB'),
+        dupOpen: s.dupState === 'open',
+        dupNote: orig ? 'Matches “' + orig.title + '” (' + orig.year + ', ' + orig.status + '). Same authors and year. Nothing is deleted automatically.' : '',
+        dupDone: s.dupState === 'confirmed' || s.dupState === 'kept',
+        dupDoneNote: s.dupState === 'confirmed' ? 'Confirmed duplicate by ' + (s.dupBy || '') + '. Record kept and excluded from review.' : 'Kept as a separate study by ' + (s.dupBy || '') + '.',
+        confirmDup: () => this.patchStudy(s.id, (x, bb) => { x.dupState = 'confirmed'; x.dupBy = REV[bb.reviewer]; x.status = 'rejected'; x.rejected = {r:bb.reviewer, date:todayISO(), dup:true}; return x; }),
+        keepBoth: () => this.patchStudy(s.id, (x, bb) => { x.dupState = 'kept'; x.dupBy = REV[bb.reviewer]; return x; })
+      };
+    });
+
+    // validate
+    const sel = queue.find(s => s.id === b.selectedId) || queue[0] || null;
+    const r = b.reviewer;
+    let fields = [], trail = [], doc = {title:'', authors:'', meta:'', paras:[]}, approveDisabled = true, approveHint = '';
+    if (sel) {
+      doc = {title:sel.title, authors:sel.authors === 'Not detected' ? 'Authors: not detected' : sel.authors, meta:[sel.source === 'OpenAlex' ? 'Retrieved from OpenAlex' : 'Manual upload', fmt(sel.retrieved)].join(' · '), paras:sel.pdf};
+      const mine = sel.review[r] || {};
+      const ed = b.editing && b.editing.id === sel.id ? b.editing : null;
+      fields = FIELDS.map(fd => {
+        const key = fd[0]; const kind = fd[3]; const st = mine[key] || 'pending';
+        const c = sel.conf[key]; const lvl = c >= 0.85 ? 3 : c >= 0.7 ? 2 : 1;
+        const barOn = lvl === 1 ? 'background:#E0A100' : 'background:#2152E8';
+        const editing = !!(ed && ed.key === key);
+        const raw = sel[key]; const missingV = raw == null || raw === '' || raw === 'Not detected';
+        const value = missingV ? 'Not detected' : String(raw);
+        const editedBy = sel.edited[key];
+        return {
+          label:fd[1], value:value, group:fd[2], valueStyle: missingV ? 'color:#B3261E' : '',
+          tag: editedBy ? 'Edited · ' + editedBy : 'AI suggested',
+          tagStyle: editedBy ? 'background:#E6EDFF;color:#1D47C8' : 'background:#F0F1F4;color:#4B5059',
+          conf: Math.round(c * 100) + '% ' + (lvl === 3 ? 'high' : lvl === 2 ? 'medium' : 'low'), confPct: Math.round(c * 100) + '%',
+          b1: barOn, b2: lvl >= 2 ? barOn : 'background:#E1E3E7', b3: lvl >= 3 ? barOn : 'background:#E1E3E7',
+          statusText: st === 'approved' ? 'Approved by you' : st === 'edited' ? 'Edited and approved by you' : st === 'rejected' ? 'Rejected by you. Edit to correct' : 'Not yet reviewed',
+          statusStyle: st === 'approved' || st === 'edited' ? 'color:#146C3A' : st === 'rejected' ? 'color:#B3261E' : 'color:#8A8F98',
+          cardStyle: st === 'rejected' ? 'border-color:#F3BDB7;background:#FFFBFA' : '',
+          isApproved: st === 'approved' || st === 'edited' ? 'true' : 'false',
+          isRejected: st === 'rejected' ? 'true' : 'false',
+          notEditing: !editing, isEditing: editing,
+          editText: editing && kind === 'text', editPubType: editing && kind === 'pubType', editLanguage: editing && kind === 'language',
+          editIntervention: editing && kind === 'intervention', editPopulation: editing && kind === 'population',
+          editCountry: editing && kind === 'country', editSector: editing && kind === 'sector', editOutcome: editing && kind === 'outcome', editDesign: editing && kind === 'design',
+          dValue: ed && ed.draft.value != null ? ed.draft.value : '',
+          onValue: e => this.setDraft('value', e.target.value),
+          approve: () => this.fieldAct(sel.id, key, 'approved'),
+          reject: () => this.fieldAct(sel.id, key, 'rejected'),
+          edit: () => this.startEdit(sel, key),
+          save: () => this.saveEdit(),
+          cancel: () => this.upd({editing:null})
+        };
+      });
+      trail = [0, 1].map(i => {
+        const a = sel.approvals[i];
+        return a ? {text:'Approval ' + (i + 1) + ' of 2 · ' + REV[a.r] + ' · ' + fmt(a.date), initial:a.r, av:AV[a.r], style:'font-weight:500;white-space:nowrap'}
+                 : {text:'Approval ' + (i + 1) + ' of 2 · awaiting', initial:'', av:'border:1.5px dashed #C9CDD4', style:'color:#8A8F98;white-space:nowrap'};
+      });
+      const already = sel.approvals.some(a => a.r === r);
+      const allOk = FIELDS.every(fd => mine[fd[0]] === 'approved' || mine[fd[0]] === 'edited');
+      const anyRejected = FIELDS.some(fd => mine[fd[0]] === 'rejected');
+      approveDisabled = already || !allOk || !!ed;
+      approveHint = already ? REV[r] + ' has already approved. Switch reviewer for the second approval.'
+        : anyRejected ? 'Edit rejected fields before approving, or reject the study.'
+        : !allOk ? 'Approve or edit all ' + FIELDS.length + ' fields to enable approval.'
+        : ed ? 'Save or cancel your edit first.'
+        : sel.approvals.length === 1 ? 'This will be the second approval. The study goes live on approval.' : 'This will be approval 1 of 2.';
+    }
+    const queueItems = queue.map(s => ({
+      title:s.title, country:s.country, year:s.year == null ? 'year n/a' : s.year,
+      approvals: s.approvals.length + ' of 2 approvals',
+      seg1: s.approvals.length >= 1 ? 'background:#1E9E5A' : 'background:#E1E3E7', seg2: s.approvals.length >= 2 ? 'background:#1E9E5A' : 'background:#E1E3E7',
+      current: sel && s.id === sel.id ? 'true' : 'false',
+      style: sel && s.id === sel.id ? 'background:#F4F7FF;border-color:#2152E8;box-shadow:0 0 0 1px #2152E8' : '',
+      select: () => this.upd({selectedId:s.id, editing:null, flash:''})
+    }));
+
+    // search
+    const f = b.filters;
+    const yF = parseInt(f.yFrom, 10), yT = parseInt(f.yTo, 10);
+    const cf = b.cellFilter;
+    const res = approved.filter(s => (!cf || (s[cf.rk] === cf.r && s[cf.ck] === cf.c && (!cf.population || s.population === cf.population))) && (!f.country || s.country === f.country) && (!f.sector || s.sector === f.sector) && (!f.design || s.design === f.design) && s.year != null && s.year >= Math.min(yF, yT) && s.year <= Math.max(yF, yT))
+      .sort((x, y) => (y.year - x.year) || x.title.localeCompare(y.title));
+    const setF = k => e => { const v = e.target.value; this.upd(bb => ({filters: Object.assign({}, bb.filters, {[k]: v})})); };
+    const esc = v => { const t = v == null ? '' : String(v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+    const csvRows = [['Title','Authors','Year','DOI','Publication type','Language','Country','Sector','Intervention','Outcome','Population','Study design','Source','Retrieval date','Approvals']]
+      .concat(res.map(s => [s.title, s.authors, s.year, s.doi, s.pubType, s.language, s.country, s.sector, s.intervention, s.outcome, s.population, s.design, s.source, s.retrieved, s.approvals.map(a => REV[a.r] + ' ' + a.date).join('; ')]));
+    const csv = csvRows.map(row => row.map(esc).join(',')).join('\r\n');
+    const dStudy = b.drawerId ? byId[b.drawerId] : null;
+    const d = dStudy ? {
+      title:dStudy.title,
+      meta:[{k:'Authors', v:dStudy.authors}, {k:'Year', v:String(dStudy.year)}, {k:'DOI', v:dStudy.doi || 'Not recorded'}, {k:'Publication type', v:dStudy.pubType}, {k:'Language', v:dStudy.language}, {k:'Source', v:dStudy.source}, {k:'Retrieval date', v:fmt(dStudy.retrieved)}, {k:'Added by', v:dStudy.addedBy}],
+      tags:[['country','Geography'],['sector','Sector'],['intervention','Intervention'],['outcome','Outcome'],['population','Population'],['design','Study design']].map(t => ({k:t[1], v:dStudy[t[0]], note: dStudy.edited[t[0]] ? 'Edited by ' + REV[dStudy.edited[t[0]]] : '', hasNote: !!dStudy.edited[t[0]]})),
+      trail: dStudy.approvals.map((a, i) => ({text:'Approval ' + (i + 1) + ' of 2: ' + REV[a.r] + ', ' + fmt(a.date), initial:a.r, av:AV[a.r]}))
+    } : {title:'', meta:[], tags:[], trail:[]};
+
+    // map
+    const lc = b.lastChange;
+    const mf = b.mf;
+    const mfY1 = Math.min(parseInt(mf.yFrom, 10), parseInt(mf.yTo, 10)), mfY2 = Math.max(parseInt(mf.yFrom, 10), parseInt(mf.yTo, 10));
+    const mfMatch = s => (!mf.country || s.country === mf.country) && (!mf.sector || s.sector === mf.sector) && (!mf.population || s.population === mf.population) && (!mf.design || s.design === mf.design) && s.year != null && s.year >= mfY1 && s.year <= mfY2;
+    const mapStudies = approved.filter(mfMatch);
+    const AXES = {
+      io: {title:'Intervention × outcome', corner:'Intervention', rows: INT_KEYS.map(k => INT[k]), cols: OUT_KEYS.map(k => OUT[k]), rk:'intervention', ck:'outcome', lcKey:'io'},
+      cs: {title:'Country × sector', corner:'Country', rows: COUNTRIES, cols: SECTORS, rk:'country', ck:'sector', lcKey:'cs'}
+    };
+    const ax = AXES[b.mapAxis] || AXES.io;
+    const countMode = b.mapMode !== 'bubble';
+    const ramp = n => n === 0 ? '' : n === 1 ? 'background:#E3EBFF;color:#1D47C8' : n === 2 ? 'background:#B3C7FB;color:#16328F' : n === 3 ? 'background:#6E91F2;color:#FFFFFF' : 'background:#2152E8;color:#FFFFFF';
+    const groupOf = d => DGROUPS.findIndex(g => g.designs.indexOf(d) >= 0);
+    const mc = b.mapCell && ax.rows.indexOf(b.mapCell.r) >= 0 && ax.cols.indexOf(b.mapCell.c) >= 0 ? b.mapCell : null;
+    let gaps = 0;
+    const mRows = ax.rows.map(rl => ({label: rl, style: mc && mc.r === rl ? 'color:#2152E8;font-weight:700' : '', cells: ax.cols.map(cl => {
+      const inCell = mapStudies.filter(s => s[ax.rk] === rl && s[ax.ck] === cl);
+      const n = inCell.length; if (!n) gaps++;
+      const hl = !!(lc && lc[ax.lcKey] === rl + '|' + cl);
+      const selected = !!(mc && mc.r === rl && mc.c === cl);
+      const counts = DGROUPS.map(() => 0); inCell.forEach(s => { const g = groupOf(s.design); if (g >= 0) counts[g]++; });
+      const bubbles = DGROUPS.map((g, gi) => ({n: counts[gi], g: g})).filter(x => x.n).map(x => { const d = 9 + 5 * Math.min(x.n, 4); return {style:'width:' + d + 'px;height:' + d + 'px;border-radius:50%;display:inline-block;background:' + x.g.color}; });
+      return {
+        text: n ? String(n) : '',
+        cls: 'cell' + (n ? '' : ' gap') + (hl ? ' hl' : '') + (selected ? ' csel' : ''),
+        style: countMode ? ramp(n) : (n ? 'background:#F7F8FA' : ''),
+        bubbles: bubbles, selected: selected ? 'true' : 'false',
+        title: rl + ' × ' + cl + ': ' + (n ? n + (n === 1 ? ' validated study' : ' validated studies') : 'evidence gap'),
+        open: () => this.upd(bb => ({mapCell: bb.mapCell && bb.mapCell.r === rl && bb.mapCell.c === cl ? null : {r: rl, c: cl}}))
+      };
+    })}));
+    const cellsTotal = ax.rows.length * ax.cols.length;
+    const coveredC = {}; mapStudies.forEach(s => { coveredC[s.country] = true; });
+    const CODES = {Ghana:'GH', Kenya:'KE', Uganda:'UG', Nigeria:'NG', Ethiopia:'ET', Rwanda:'RW', Tanzania:'TZ', Senegal:'SN'};
+    const mStats = {studies: mapStudies.length, countries: Object.keys(coveredC).length, gaps: gaps, cells: cellsTotal,
+      codes: COUNTRIES.map(c => ({code: CODES[c], name: c + (coveredC[c] ? '' : ': no studies in view'), style: coveredC[c] ? 'background:#2152E8;color:#FFFFFF' : 'background:#F2F3F5;color:#8A8F98'}))};
+    const allDates = []; approved.forEach(s => s.approvals.forEach(a => allDates.push(a.date))); allDates.sort();
+    const mfChips = [];
+    if (mf.country) mfChips.push({label: mf.country}); if (mf.sector) mfChips.push({label: mf.sector});
+    if (mf.population) mfChips.push({label: mf.population}); if (mf.design) mfChips.push({label: mf.design});
+    if (mfY1 !== 2014 || mfY2 !== 2026) mfChips.push({label: mfY1 + '–' + mfY2});
+    let pc = null;
+    if (mc) {
+      const inCell = mapStudies.filter(s => s[ax.rk] === mc.r && s[ax.ck] === mc.c).sort((x, y) => y.year - x.year);
+      const n = inCell.length;
+      const counts = DGROUPS.map(() => 0); inCell.forEach(s => { const g = groupOf(s.design); if (g >= 0) counts[g]++; });
+      const pipe = studies.filter(s => s.status !== 'approved' && s.status !== 'rejected' && s[ax.rk] === mc.r && s[ax.ck] === mc.c);
+      pc = {
+        title: mc.r + ' × ' + mc.c,
+        countText: n + (n === 1 ? ' validated study' : ' validated studies') + (mfChips.length ? ' matching your filters' : ''),
+        level: n === 0 ? 'Evidence gap' : n === 1 ? 'Thin evidence' : n <= 3 ? 'Some evidence' : 'Evidence cluster',
+        levelStyle: n === 0 ? 'background:#FDECEA;color:#B3261E' : n === 1 ? 'background:#FFF1D6;color:#7A5200' : n <= 3 ? 'background:#E6EDFF;color:#1D47C8' : 'background:#E3F6EA;color:#146C3A',
+        chips: mfChips, hasStudies: n > 0, noStudies: n === 0, isGap: n === 0,
+        gapScope: mfChips.length ? ' with the current filters' : '',
+        mix: DGROUPS.map((g, gi) => ({n: counts[gi], label: g.label, style: 'flex-grow:' + counts[gi] + ';background:' + g.color, dot: 'background:' + g.color})).filter(x => x.n),
+        studies: inCell.map(s => ({title: s.title, authors: s.authors, meta: s.year + ' · ' + s.design + ' · ' + s.country,
+          srcBadge: s.source === 'OpenAlex' ? 'OA' : 'PDF', srcStyle: s.source === 'OpenAlex' ? 'background:#16181D;color:#FFFFFF' : 'background:#FDECEA;color:#B3261E',
+          open: () => this.upd({screen:'search', drawerId: s.id})})),
+        pipeTitle: pipe.length ? pipe.length + (pipe.length === 1 ? ' study in the pipeline could fill this gap' : ' studies in the pipeline could fill this gap') : 'Nothing in the pipeline for this combination yet',
+        pipeline: pipe.map(s => ({title: s.title, status: s.status.charAt(0).toUpperCase() + s.status.slice(1), chip: CHIP[s.status], dot: DOT[s.status], canReview: s.status === 'awaiting review',
+          review: () => this.upd({screen:'validate', selectedId: s.id, editing:null, flash:''})})),
+        viewAllText: n ? 'View ' + (n === 1 ? 'this study' : 'all ' + n + ' studies') + ' in Search' : 'No studies to view',
+        viewAll: () => this.upd(bb => ({screen:'search', drawerId:null,
+          cellFilter: {rk: ax.rk, ck: ax.ck, r: mc.r, c: mc.c, population: mf.population},
+          filters: {country: mf.country, sector: mf.sector, design: mf.design, yFrom: String(mfY1), yTo: String(mfY2)}}))
+      };
+    }
+    const setMf = k => e => { const v = e.target.value; this.upd(bb => ({mf: Object.assign({}, bb.mf, {[k]: v})})); };
+    const mfDefault = {country:'', sector:'', population:'', design:'', yFrom:'2014', yTo:'2026'};
+    const mfClean = Object.keys(mfDefault).every(k => mf[k] === mfDefault[k]);
+    const mapVals = {
+      mf: mf, onMf: {country: setMf('country'), sector: setMf('sector'), population: setMf('population'), design: setMf('design'), yFrom: setMf('yFrom'), yTo: setMf('yTo')},
+      mfStyle: {country: mf.country ? 'background:#EAF0FF;border-color:#C9D5FA;color:#1D47C8' : '', sector: mf.sector ? 'background:#EAF0FF;border-color:#C9D5FA;color:#1D47C8' : '', population: mf.population ? 'background:#EAF0FF;border-color:#C9D5FA;color:#1D47C8' : '', design: mf.design ? 'background:#EAF0FF;border-color:#C9D5FA;color:#1D47C8' : ''},
+      resetMf: () => this.upd({mf: mfDefault}), mfClean: mfClean,
+      mStats: mStats, mAxis: ax, mRows: mRows, mCols: ax.cols.map(c => ({label: c})),
+      mGridCols: '168px repeat(' + ax.cols.length + ', minmax(0, 1fr))',
+      mModeHint: countMode ? 'Number of validated studies in each cell.' : 'Each bubble is a study design group; bigger means more studies.',
+      axisIOOn: b.mapAxis === 'io' ? 'true' : 'false', axisCSOn: b.mapAxis === 'cs' ? 'true' : 'false',
+      setAxisIO: () => this.upd({mapAxis:'io', mapCell:null}), setAxisCS: () => this.upd({mapAxis:'cs', mapCell:null}),
+      modeCountOn: countMode, modeBubbleOn: !countMode,
+      setModeCount: () => this.upd({mapMode:'count'}), setModeBubble: () => this.upd({mapMode:'bubble'}),
+      designLegend: DGROUPS.map(g => ({label: g.label, style: 'background:' + g.color})),
+      mUpdated: allDates.length ? fmt(allDates[allDates.length - 1]) : '—',
+      pcOpen: !!pc, pc: pc || {title:'', countText:'', level:'', levelStyle:'', chips:[], hasStudies:false, noStudies:true, isGap:false, gapScope:'', mix:[], studies:[], pipeTitle:'', pipeline:[], viewAllText:'', viewAll: () => {}},
+      closeCell: () => this.upd({mapCell:null}),
+      hasCellFilter: !!cf, cellFilterLabel: cf ? cf.r + ' × ' + cf.c + (cf.population ? ' · ' + cf.population : '') : '',
+      clearCellFilter: () => this.upd({cellFilter:null})
+    };
+
+    return Object.assign(navVals, mapVals, {
+
+      screenTitle: titles[scr][0], screenSub: titles[scr][1],
+      isIngest: scr === 'ingest', isValidate: scr === 'validate', isSearch: scr === 'search', isMap: scr === 'map',
+      revName: REV[r], revAOn: r === 'A' ? 'true' : 'false', revBOn: r === 'B' ? 'true' : 'false',
+      setRevA: () => this.upd({reviewer:'A', editing:null, flash:''}), setRevB: () => this.upd({reviewer:'B', editing:null, flash:''}),
+      // ingest
+      stages: stages, rejectedCount: cnt('rejected'), batchRows: batchRows, batchCount: batchRows.length,
+      query: b.query, onQuery: e => { const v = e.target.value; this.upd({query:v}); },
+      doImport: () => this.doImport(), importing: !!b.importing, importMsg: b.importMsg, hasImportMsg: !!b.importMsg,
+      uploadMsg: b.uploadMsg, hasUploadMsg: !!b.uploadMsg,
+      dropStyle: b.dragOver ? 'background:#F4F7FF;border-color:#2152E8' : 'background:#FAFAFB',
+      onDragOver: e => { e.preventDefault(); if (!this.S().dragOver) this.upd({dragOver:true}); },
+      onDragLeave: () => this.upd({dragOver:false}),
+      onDrop: e => { e.preventDefault(); this.handleFiles(e.dataTransfer && e.dataTransfer.files); },
+      onFiles: e => { this.handleFiles(e.target.files); try { e.target.value = ''; } catch (err) {} },
+      // validate
+      queue: queueItems, queueCount: queue.length, queueEmpty: queue.length === 0,
+      hasSel: !!sel, doc: doc, docFile: sel ? sel.file : '', fields: fields, trail: trail,
+      approveDisabled: approveDisabled, approveHint: approveHint,
+      approveStudy: () => { if (sel) this.approveStudy(sel.id); },
+      rejectStudy: () => { if (sel) this.rejectStudy(sel.id); },
+      flash: b.flash, hasFlash: !!b.flash,
+      // search
+      fCountry: f.country, fSector: f.sector, fDesign: f.design, fFrom: f.yFrom, fTo: f.yTo,
+      onFCountry: setF('country'), onFSector: setF('sector'), onFDesign: setF('design'), onFFrom: setF('yFrom'), onFTo: setF('yTo'),
+      clearFilters: () => this.upd({filters:{country:'', sector:'', design:'', yFrom:'2014', yTo:'2026'}, cellFilter:null}),
+      results: res.map(s => ({title:s.title, authors:s.authors, year:s.year, country:s.country, sector:s.sector, intervention:s.intervention, outcome:s.outcome, design:s.design, open: () => this.upd({drawerId:s.id})})),
+      resultCount: res.length, resultWord: res.length === 1 ? 'result' : 'results', noResults: res.length === 0,
+      csvHref: 'data:text/csv;charset=utf-8,' + encodeURIComponent('﻿' + csv), csvName: 'aep-approved-studies-' + todayISO() + '.csv',
+      drawerOpen: !!dStudy, d: d, closeDrawer: () => this.upd({drawerId:null}),
+      // map
+      approvedCount: approved.length, hasLastChange: !!lc,
+      lastChangeText: lc ? lc.intervention + ' × ' + lc.outcome + ' and ' + lc.country + ' × ' + lc.sector + ', from “' + lc.title + '”' : '',
+      fieldSections: [['meta','Study metadata'],['tag','Taxonomy tags']].map(g => { const fs = fields.filter(x => x.group === g[0]); return {title:g[1], fields:fs, done: fs.filter(x => x.isApproved === 'true').length + ' of ' + fs.length}; }),
+      fieldsTotal: FIELDS.length,
+      fieldsDone: sel ? FIELDS.filter(fd => { const m = sel.review[r] || {}; return m[fd[0]] === 'approved' || m[fd[0]] === 'edited'; }).length : 0
+    });
+  }
+}
+</script>
+</body>
+</html>
